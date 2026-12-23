@@ -1,0 +1,3225 @@
+{
+ "store": {
+  "name": "Mirae Cafe",
+  "branch": "Store #1",
+  "synthetic": true,
+  "timezone": "Asia/Seoul",
+  "window": {
+   "start": "2026-06-01",
+   "end": "2026-06-21",
+   "days": 21
+  },
+  "notice": "SYNTHETIC STORE DATA — fictional store, people, incidents and rules. No real brand or person."
+ },
+ "employees": [
+  {
+   "id": "E01",
+   "name": "Ji-woo Han",
+   "role": "manager",
+   "joined_on": "2025-03-02",
+   "can_close": true
+  },
+  {
+   "id": "E02",
+   "name": "Min-jun Lee",
+   "role": "staff",
+   "joined_on": "2025-05-12",
+   "can_close": true
+  },
+  {
+   "id": "E03",
+   "name": "Seo-yeon Choi",
+   "role": "staff",
+   "joined_on": "2025-08-01",
+   "can_close": true
+  },
+  {
+   "id": "E04",
+   "name": "Do-yun Kang",
+   "role": "staff",
+   "joined_on": "2025-11-15",
+   "can_close": false
+  },
+  {
+   "id": "E05",
+   "name": "Ye-eun Yoon",
+   "role": "staff",
+   "joined_on": "2026-01-10",
+   "can_close": true
+  },
+  {
+   "id": "E06",
+   "name": "Hyun-woo Lim",
+   "role": "staff",
+   "joined_on": "2026-02-20",
+   "can_close": false
+  },
+  {
+   "id": "E07",
+   "name": "Ji-hoon Song",
+   "role": "staff",
+   "joined_on": "2026-04-05",
+   "can_close": true
+  },
+  {
+   "id": "E08",
+   "name": "Su-bin Jung",
+   "role": "staff",
+   "joined_on": "2026-05-18",
+   "can_close": false
+  },
+  {
+   "id": "E09",
+   "name": "Hana Seo",
+   "role": "staff",
+   "joined_on": "2026-06-19",
+   "can_close": false
+  }
+ ],
+ "shifts": [
+  {
+   "id": "SH-001-OPEN",
+   "work_date": "2026-06-01",
+   "kind": "open",
+   "employee_id": "E01",
+   "started_at": "2026-06-01T07:00:00+09:00",
+   "ended_at": "2026-06-01T14:00:00+09:00"
+  },
+  {
+   "id": "SH-001-CLOSE",
+   "work_date": "2026-06-01",
+   "kind": "close",
+   "employee_id": "E05",
+   "started_at": "2026-06-01T14:00:00+09:00",
+   "ended_at": "2026-06-01T22:00:00+09:00"
+  },
+  {
+   "id": "SH-002-OPEN",
+   "work_date": "2026-06-02",
+   "kind": "open",
+   "employee_id": "E03",
+   "started_at": "2026-06-02T07:00:00+09:00",
+   "ended_at": "2026-06-02T14:00:00+09:00"
+  },
+  {
+   "id": "SH-002-CLOSE",
+   "work_date": "2026-06-02",
+   "kind": "close",
+   "employee_id": "E06",
+   "started_at": "2026-06-02T14:00:00+09:00",
+   "ended_at": "2026-06-02T22:00:00+09:00"
+  },
+  {
+   "id": "SH-003-OPEN",
+   "work_date": "2026-06-03",
+   "kind": "open",
+   "employee_id": "E04",
+   "started_at": "2026-06-03T07:00:00+09:00",
+   "ended_at": "2026-06-03T14:00:00+09:00"
+  },
+  {
+   "id": "SH-003-CLOSE",
+   "work_date": "2026-06-03",
+   "kind": "close",
+   "employee_id": "E07",
+   "started_at": "2026-06-03T14:00:00+09:00",
+   "ended_at": "2026-06-03T22:00:00+09:00"
+  },
+  {
+   "id": "SH-004-OPEN",
+   "work_date": "2026-06-04",
+   "kind": "open",
+   "employee_id": "E05",
+   "started_at": "2026-06-04T07:00:00+09:00",
+   "ended_at": "2026-06-04T14:00:00+09:00"
+  },
+  {
+   "id": "SH-004-CLOSE",
+   "work_date": "2026-06-04",
+   "kind": "close",
+   "employee_id": "E08",
+   "started_at": "2026-06-04T14:00:00+09:00",
+   "ended_at": "2026-06-04T22:00:00+09:00"
+  },
+  {
+   "id": "SH-005-OPEN",
+   "work_date": "2026-06-05",
+   "kind": "open",
+   "employee_id": "E06",
+   "started_at": "2026-06-05T07:00:00+09:00",
+   "ended_at": "2026-06-05T14:00:00+09:00"
+  },
+  {
+   "id": "SH-005-CLOSE",
+   "work_date": "2026-06-05",
+   "kind": "close",
+   "employee_id": "E02",
+   "started_at": "2026-06-05T14:00:00+09:00",
+   "ended_at": "2026-06-05T22:00:00+09:00"
+  },
+  {
+   "id": "SH-006-OPEN",
+   "work_date": "2026-06-06",
+   "kind": "open",
+   "employee_id": "E07",
+   "started_at": "2026-06-06T07:00:00+09:00",
+   "ended_at": "2026-06-06T14:00:00+09:00"
+  },
+  {
+   "id": "SH-006-CLOSE",
+   "work_date": "2026-06-06",
+   "kind": "close",
+   "employee_id": "E03",
+   "started_at": "2026-06-06T14:00:00+09:00",
+   "ended_at": "2026-06-06T22:00:00+09:00"
+  },
+  {
+   "id": "SH-007-OPEN",
+   "work_date": "2026-06-07",
+   "kind": "open",
+   "employee_id": "E08",
+   "started_at": "2026-06-07T07:00:00+09:00",
+   "ended_at": "2026-06-07T14:00:00+09:00"
+  },
+  {
+   "id": "SH-007-CLOSE",
+   "work_date": "2026-06-07",
+   "kind": "close",
+   "employee_id": "E04",
+   "started_at": "2026-06-07T14:00:00+09:00",
+   "ended_at": "2026-06-07T22:00:00+09:00"
+  },
+  {
+   "id": "SH-008-OPEN",
+   "work_date": "2026-06-08",
+   "kind": "open",
+   "employee_id": "E01",
+   "started_at": "2026-06-08T07:00:00+09:00",
+   "ended_at": "2026-06-08T14:00:00+09:00"
+  },
+  {
+   "id": "SH-008-CLOSE",
+   "work_date": "2026-06-08",
+   "kind": "close",
+   "employee_id": "E05",
+   "started_at": "2026-06-08T14:00:00+09:00",
+   "ended_at": "2026-06-08T22:00:00+09:00"
+  },
+  {
+   "id": "SH-009-OPEN",
+   "work_date": "2026-06-09",
+   "kind": "open",
+   "employee_id": "E03",
+   "started_at": "2026-06-09T07:00:00+09:00",
+   "ended_at": "2026-06-09T14:00:00+09:00"
+  },
+  {
+   "id": "SH-009-CLOSE",
+   "work_date": "2026-06-09",
+   "kind": "close",
+   "employee_id": "E06",
+   "started_at": "2026-06-09T14:00:00+09:00",
+   "ended_at": "2026-06-09T22:00:00+09:00"
+  },
+  {
+   "id": "SH-010-OPEN",
+   "work_date": "2026-06-10",
+   "kind": "open",
+   "employee_id": "E04",
+   "started_at": "2026-06-10T07:00:00+09:00",
+   "ended_at": "2026-06-10T14:00:00+09:00"
+  },
+  {
+   "id": "SH-010-CLOSE",
+   "work_date": "2026-06-10",
+   "kind": "close",
+   "employee_id": "E07",
+   "started_at": "2026-06-10T14:00:00+09:00",
+   "ended_at": "2026-06-10T22:00:00+09:00"
+  },
+  {
+   "id": "SH-011-OPEN",
+   "work_date": "2026-06-11",
+   "kind": "open",
+   "employee_id": "E05",
+   "started_at": "2026-06-11T07:00:00+09:00",
+   "ended_at": "2026-06-11T14:00:00+09:00"
+  },
+  {
+   "id": "SH-011-CLOSE",
+   "work_date": "2026-06-11",
+   "kind": "close",
+   "employee_id": "E08",
+   "started_at": "2026-06-11T14:00:00+09:00",
+   "ended_at": "2026-06-11T22:00:00+09:00"
+  },
+  {
+   "id": "SH-012-OPEN",
+   "work_date": "2026-06-12",
+   "kind": "open",
+   "employee_id": "E06",
+   "started_at": "2026-06-12T07:00:00+09:00",
+   "ended_at": "2026-06-12T14:00:00+09:00"
+  },
+  {
+   "id": "SH-012-CLOSE",
+   "work_date": "2026-06-12",
+   "kind": "close",
+   "employee_id": "E02",
+   "started_at": "2026-06-12T14:00:00+09:00",
+   "ended_at": "2026-06-12T22:00:00+09:00"
+  },
+  {
+   "id": "SH-013-OPEN",
+   "work_date": "2026-06-13",
+   "kind": "open",
+   "employee_id": "E07",
+   "started_at": "2026-06-13T07:00:00+09:00",
+   "ended_at": "2026-06-13T14:00:00+09:00"
+  },
+  {
+   "id": "SH-013-CLOSE",
+   "work_date": "2026-06-13",
+   "kind": "close",
+   "employee_id": "E03",
+   "started_at": "2026-06-13T14:00:00+09:00",
+   "ended_at": "2026-06-13T22:00:00+09:00"
+  },
+  {
+   "id": "SH-014-OPEN",
+   "work_date": "2026-06-14",
+   "kind": "open",
+   "employee_id": "E08",
+   "started_at": "2026-06-14T07:00:00+09:00",
+   "ended_at": "2026-06-14T14:00:00+09:00"
+  },
+  {
+   "id": "SH-014-CLOSE",
+   "work_date": "2026-06-14",
+   "kind": "close",
+   "employee_id": "E04",
+   "started_at": "2026-06-14T14:00:00+09:00",
+   "ended_at": "2026-06-14T22:00:00+09:00"
+  },
+  {
+   "id": "SH-015-OPEN",
+   "work_date": "2026-06-15",
+   "kind": "open",
+   "employee_id": "E01",
+   "started_at": "2026-06-15T07:00:00+09:00",
+   "ended_at": "2026-06-15T14:00:00+09:00"
+  },
+  {
+   "id": "SH-015-CLOSE",
+   "work_date": "2026-06-15",
+   "kind": "close",
+   "employee_id": "E05",
+   "started_at": "2026-06-15T14:00:00+09:00",
+   "ended_at": "2026-06-15T22:00:00+09:00"
+  },
+  {
+   "id": "SH-016-OPEN",
+   "work_date": "2026-06-16",
+   "kind": "open",
+   "employee_id": "E03",
+   "started_at": "2026-06-16T07:00:00+09:00",
+   "ended_at": "2026-06-16T14:00:00+09:00"
+  },
+  {
+   "id": "SH-016-CLOSE",
+   "work_date": "2026-06-16",
+   "kind": "close",
+   "employee_id": "E06",
+   "started_at": "2026-06-16T14:00:00+09:00",
+   "ended_at": "2026-06-16T22:00:00+09:00"
+  },
+  {
+   "id": "SH-017-OPEN",
+   "work_date": "2026-06-17",
+   "kind": "open",
+   "employee_id": "E04",
+   "started_at": "2026-06-17T07:00:00+09:00",
+   "ended_at": "2026-06-17T14:00:00+09:00"
+  },
+  {
+   "id": "SH-017-CLOSE",
+   "work_date": "2026-06-17",
+   "kind": "close",
+   "employee_id": "E07",
+   "started_at": "2026-06-17T14:00:00+09:00",
+   "ended_at": "2026-06-17T22:00:00+09:00"
+  },
+  {
+   "id": "SH-018-OPEN",
+   "work_date": "2026-06-18",
+   "kind": "open",
+   "employee_id": "E05",
+   "started_at": "2026-06-18T07:00:00+09:00",
+   "ended_at": "2026-06-18T14:00:00+09:00"
+  },
+  {
+   "id": "SH-018-CLOSE",
+   "work_date": "2026-06-18",
+   "kind": "close",
+   "employee_id": "E08",
+   "started_at": "2026-06-18T14:00:00+09:00",
+   "ended_at": "2026-06-18T22:00:00+09:00"
+  },
+  {
+   "id": "SH-019-OPEN",
+   "work_date": "2026-06-19",
+   "kind": "open",
+   "employee_id": "E06",
+   "started_at": "2026-06-19T07:00:00+09:00",
+   "ended_at": "2026-06-19T14:00:00+09:00"
+  },
+  {
+   "id": "SH-019-CLOSE",
+   "work_date": "2026-06-19",
+   "kind": "close",
+   "employee_id": "E09",
+   "started_at": "2026-06-19T14:00:00+09:00",
+   "ended_at": "2026-06-19T22:00:00+09:00"
+  },
+  {
+   "id": "SH-020-OPEN",
+   "work_date": "2026-06-20",
+   "kind": "open",
+   "employee_id": "E09",
+   "started_at": "2026-06-20T07:00:00+09:00",
+   "ended_at": "2026-06-20T14:00:00+09:00"
+  },
+  {
+   "id": "SH-020-CLOSE",
+   "work_date": "2026-06-20",
+   "kind": "close",
+   "employee_id": "E03",
+   "started_at": "2026-06-20T14:00:00+09:00",
+   "ended_at": "2026-06-20T22:00:00+09:00"
+  },
+  {
+   "id": "SH-021-OPEN",
+   "work_date": "2026-06-21",
+   "kind": "open",
+   "employee_id": "E08",
+   "started_at": "2026-06-21T07:00:00+09:00",
+   "ended_at": "2026-06-21T14:00:00+09:00"
+  },
+  {
+   "id": "SH-021-CLOSE",
+   "work_date": "2026-06-21",
+   "kind": "close",
+   "employee_id": "E04",
+   "started_at": "2026-06-21T14:00:00+09:00",
+   "ended_at": "2026-06-21T22:00:00+09:00"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "SH-001-OPEN-T01",
+   "shift_id": "SH-001-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-001-OPEN-T02",
+   "shift_id": "SH-001-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-001-OPEN-T03",
+   "shift_id": "SH-001-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": false,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-001-OPEN-T04",
+   "shift_id": "SH-001-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-001-OPEN-T05",
+   "shift_id": "SH-001-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-001-OPEN-T06",
+   "shift_id": "SH-001-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-001-CLOSE-T01",
+   "shift_id": "SH-001-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-001-CLOSE-T02",
+   "shift_id": "SH-001-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-001-CLOSE-T03",
+   "shift_id": "SH-001-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-001-CLOSE-T04",
+   "shift_id": "SH-001-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-001-CLOSE-T05",
+   "shift_id": "SH-001-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-001-CLOSE-T06",
+   "shift_id": "SH-001-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-001-CLOSE-T07",
+   "shift_id": "SH-001-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": false,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-002-OPEN-T01",
+   "shift_id": "SH-002-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-002-OPEN-T02",
+   "shift_id": "SH-002-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-002-OPEN-T03",
+   "shift_id": "SH-002-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-002-OPEN-T04",
+   "shift_id": "SH-002-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-002-OPEN-T05",
+   "shift_id": "SH-002-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": false,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-002-OPEN-T06",
+   "shift_id": "SH-002-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-002-CLOSE-T01",
+   "shift_id": "SH-002-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-002-CLOSE-T02",
+   "shift_id": "SH-002-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-002-CLOSE-T03",
+   "shift_id": "SH-002-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-002-CLOSE-T04",
+   "shift_id": "SH-002-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-002-CLOSE-T05",
+   "shift_id": "SH-002-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-002-CLOSE-T06",
+   "shift_id": "SH-002-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-002-CLOSE-T07",
+   "shift_id": "SH-002-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-003-OPEN-T01",
+   "shift_id": "SH-003-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": false,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-003-OPEN-T02",
+   "shift_id": "SH-003-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-003-OPEN-T03",
+   "shift_id": "SH-003-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-003-OPEN-T04",
+   "shift_id": "SH-003-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-003-OPEN-T05",
+   "shift_id": "SH-003-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": false,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-003-OPEN-T06",
+   "shift_id": "SH-003-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-003-CLOSE-T01",
+   "shift_id": "SH-003-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-003-CLOSE-T02",
+   "shift_id": "SH-003-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-003-CLOSE-T03",
+   "shift_id": "SH-003-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-003-CLOSE-T04",
+   "shift_id": "SH-003-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-003-CLOSE-T05",
+   "shift_id": "SH-003-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-003-CLOSE-T06",
+   "shift_id": "SH-003-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-003-CLOSE-T07",
+   "shift_id": "SH-003-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-004-OPEN-T01",
+   "shift_id": "SH-004-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-004-OPEN-T02",
+   "shift_id": "SH-004-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-004-OPEN-T03",
+   "shift_id": "SH-004-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-004-OPEN-T04",
+   "shift_id": "SH-004-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-004-OPEN-T05",
+   "shift_id": "SH-004-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": false,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-004-OPEN-T06",
+   "shift_id": "SH-004-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-004-CLOSE-T01",
+   "shift_id": "SH-004-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-004-CLOSE-T02",
+   "shift_id": "SH-004-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-004-CLOSE-T03",
+   "shift_id": "SH-004-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-004-CLOSE-T04",
+   "shift_id": "SH-004-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-004-CLOSE-T05",
+   "shift_id": "SH-004-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-004-CLOSE-T06",
+   "shift_id": "SH-004-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-004-CLOSE-T07",
+   "shift_id": "SH-004-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-005-OPEN-T01",
+   "shift_id": "SH-005-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-005-OPEN-T02",
+   "shift_id": "SH-005-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-005-OPEN-T03",
+   "shift_id": "SH-005-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-005-OPEN-T04",
+   "shift_id": "SH-005-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-005-OPEN-T05",
+   "shift_id": "SH-005-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-005-OPEN-T06",
+   "shift_id": "SH-005-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-005-CLOSE-T01",
+   "shift_id": "SH-005-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-005-CLOSE-T02",
+   "shift_id": "SH-005-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-005-CLOSE-T03",
+   "shift_id": "SH-005-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-005-CLOSE-T04",
+   "shift_id": "SH-005-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-005-CLOSE-T05",
+   "shift_id": "SH-005-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-005-CLOSE-T06",
+   "shift_id": "SH-005-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-005-CLOSE-T07",
+   "shift_id": "SH-005-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-006-OPEN-T01",
+   "shift_id": "SH-006-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-006-OPEN-T02",
+   "shift_id": "SH-006-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-006-OPEN-T03",
+   "shift_id": "SH-006-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-006-OPEN-T04",
+   "shift_id": "SH-006-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-006-OPEN-T05",
+   "shift_id": "SH-006-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": false,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-006-OPEN-T06",
+   "shift_id": "SH-006-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-006-CLOSE-T01",
+   "shift_id": "SH-006-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-006-CLOSE-T02",
+   "shift_id": "SH-006-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-006-CLOSE-T03",
+   "shift_id": "SH-006-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-006-CLOSE-T04",
+   "shift_id": "SH-006-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-006-CLOSE-T05",
+   "shift_id": "SH-006-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-006-CLOSE-T06",
+   "shift_id": "SH-006-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-006-CLOSE-T07",
+   "shift_id": "SH-006-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-007-OPEN-T01",
+   "shift_id": "SH-007-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-007-OPEN-T02",
+   "shift_id": "SH-007-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-007-OPEN-T03",
+   "shift_id": "SH-007-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-007-OPEN-T04",
+   "shift_id": "SH-007-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-007-OPEN-T05",
+   "shift_id": "SH-007-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-007-OPEN-T06",
+   "shift_id": "SH-007-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-007-CLOSE-T01",
+   "shift_id": "SH-007-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-007-CLOSE-T02",
+   "shift_id": "SH-007-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-007-CLOSE-T03",
+   "shift_id": "SH-007-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-007-CLOSE-T04",
+   "shift_id": "SH-007-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": false,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-007-CLOSE-T05",
+   "shift_id": "SH-007-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": false,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-007-CLOSE-T06",
+   "shift_id": "SH-007-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-007-CLOSE-T07",
+   "shift_id": "SH-007-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-008-OPEN-T01",
+   "shift_id": "SH-008-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-008-OPEN-T02",
+   "shift_id": "SH-008-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": false,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-008-OPEN-T03",
+   "shift_id": "SH-008-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-008-OPEN-T04",
+   "shift_id": "SH-008-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-008-OPEN-T05",
+   "shift_id": "SH-008-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": false,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-008-OPEN-T06",
+   "shift_id": "SH-008-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-008-CLOSE-T01",
+   "shift_id": "SH-008-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-008-CLOSE-T02",
+   "shift_id": "SH-008-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-008-CLOSE-T03",
+   "shift_id": "SH-008-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-008-CLOSE-T04",
+   "shift_id": "SH-008-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-008-CLOSE-T05",
+   "shift_id": "SH-008-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-008-CLOSE-T06",
+   "shift_id": "SH-008-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-008-CLOSE-T07",
+   "shift_id": "SH-008-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-009-OPEN-T01",
+   "shift_id": "SH-009-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-009-OPEN-T02",
+   "shift_id": "SH-009-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-009-OPEN-T03",
+   "shift_id": "SH-009-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-009-OPEN-T04",
+   "shift_id": "SH-009-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-009-OPEN-T05",
+   "shift_id": "SH-009-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-009-OPEN-T06",
+   "shift_id": "SH-009-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-009-CLOSE-T01",
+   "shift_id": "SH-009-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-009-CLOSE-T02",
+   "shift_id": "SH-009-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-009-CLOSE-T03",
+   "shift_id": "SH-009-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-009-CLOSE-T04",
+   "shift_id": "SH-009-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-009-CLOSE-T05",
+   "shift_id": "SH-009-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-009-CLOSE-T06",
+   "shift_id": "SH-009-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-009-CLOSE-T07",
+   "shift_id": "SH-009-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-010-OPEN-T01",
+   "shift_id": "SH-010-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-010-OPEN-T02",
+   "shift_id": "SH-010-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-010-OPEN-T03",
+   "shift_id": "SH-010-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-010-OPEN-T04",
+   "shift_id": "SH-010-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-010-OPEN-T05",
+   "shift_id": "SH-010-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-010-OPEN-T06",
+   "shift_id": "SH-010-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-010-CLOSE-T01",
+   "shift_id": "SH-010-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-010-CLOSE-T02",
+   "shift_id": "SH-010-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-010-CLOSE-T03",
+   "shift_id": "SH-010-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-010-CLOSE-T04",
+   "shift_id": "SH-010-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": false,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-010-CLOSE-T05",
+   "shift_id": "SH-010-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-010-CLOSE-T06",
+   "shift_id": "SH-010-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-010-CLOSE-T07",
+   "shift_id": "SH-010-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-011-OPEN-T01",
+   "shift_id": "SH-011-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-011-OPEN-T02",
+   "shift_id": "SH-011-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-011-OPEN-T03",
+   "shift_id": "SH-011-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-011-OPEN-T04",
+   "shift_id": "SH-011-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": false,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-011-OPEN-T05",
+   "shift_id": "SH-011-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": false,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-011-OPEN-T06",
+   "shift_id": "SH-011-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-011-CLOSE-T01",
+   "shift_id": "SH-011-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-011-CLOSE-T02",
+   "shift_id": "SH-011-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-011-CLOSE-T03",
+   "shift_id": "SH-011-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-011-CLOSE-T04",
+   "shift_id": "SH-011-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-011-CLOSE-T05",
+   "shift_id": "SH-011-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-011-CLOSE-T06",
+   "shift_id": "SH-011-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": false,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-011-CLOSE-T07",
+   "shift_id": "SH-011-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-012-OPEN-T01",
+   "shift_id": "SH-012-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-012-OPEN-T02",
+   "shift_id": "SH-012-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": false,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-012-OPEN-T03",
+   "shift_id": "SH-012-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-012-OPEN-T04",
+   "shift_id": "SH-012-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-012-OPEN-T05",
+   "shift_id": "SH-012-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-012-OPEN-T06",
+   "shift_id": "SH-012-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-012-CLOSE-T01",
+   "shift_id": "SH-012-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-012-CLOSE-T02",
+   "shift_id": "SH-012-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-012-CLOSE-T03",
+   "shift_id": "SH-012-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-012-CLOSE-T04",
+   "shift_id": "SH-012-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-012-CLOSE-T05",
+   "shift_id": "SH-012-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-012-CLOSE-T06",
+   "shift_id": "SH-012-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-012-CLOSE-T07",
+   "shift_id": "SH-012-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-013-OPEN-T01",
+   "shift_id": "SH-013-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-013-OPEN-T02",
+   "shift_id": "SH-013-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-013-OPEN-T03",
+   "shift_id": "SH-013-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-013-OPEN-T04",
+   "shift_id": "SH-013-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-013-OPEN-T05",
+   "shift_id": "SH-013-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-013-OPEN-T06",
+   "shift_id": "SH-013-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-013-CLOSE-T01",
+   "shift_id": "SH-013-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-013-CLOSE-T02",
+   "shift_id": "SH-013-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-013-CLOSE-T03",
+   "shift_id": "SH-013-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-013-CLOSE-T04",
+   "shift_id": "SH-013-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-013-CLOSE-T05",
+   "shift_id": "SH-013-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-013-CLOSE-T06",
+   "shift_id": "SH-013-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-013-CLOSE-T07",
+   "shift_id": "SH-013-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-014-OPEN-T01",
+   "shift_id": "SH-014-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": false,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-014-OPEN-T02",
+   "shift_id": "SH-014-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-014-OPEN-T03",
+   "shift_id": "SH-014-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": false,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-014-OPEN-T04",
+   "shift_id": "SH-014-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-014-OPEN-T05",
+   "shift_id": "SH-014-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-014-OPEN-T06",
+   "shift_id": "SH-014-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-014-CLOSE-T01",
+   "shift_id": "SH-014-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-014-CLOSE-T02",
+   "shift_id": "SH-014-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-014-CLOSE-T03",
+   "shift_id": "SH-014-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": false,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-014-CLOSE-T04",
+   "shift_id": "SH-014-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-014-CLOSE-T05",
+   "shift_id": "SH-014-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-014-CLOSE-T06",
+   "shift_id": "SH-014-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-014-CLOSE-T07",
+   "shift_id": "SH-014-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": false,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-015-OPEN-T01",
+   "shift_id": "SH-015-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-015-OPEN-T02",
+   "shift_id": "SH-015-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-015-OPEN-T03",
+   "shift_id": "SH-015-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-015-OPEN-T04",
+   "shift_id": "SH-015-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-015-OPEN-T05",
+   "shift_id": "SH-015-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-015-OPEN-T06",
+   "shift_id": "SH-015-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-015-CLOSE-T01",
+   "shift_id": "SH-015-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-015-CLOSE-T02",
+   "shift_id": "SH-015-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-015-CLOSE-T03",
+   "shift_id": "SH-015-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-015-CLOSE-T04",
+   "shift_id": "SH-015-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-015-CLOSE-T05",
+   "shift_id": "SH-015-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-015-CLOSE-T06",
+   "shift_id": "SH-015-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-015-CLOSE-T07",
+   "shift_id": "SH-015-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-016-OPEN-T01",
+   "shift_id": "SH-016-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": false,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-016-OPEN-T02",
+   "shift_id": "SH-016-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-016-OPEN-T03",
+   "shift_id": "SH-016-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-016-OPEN-T04",
+   "shift_id": "SH-016-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-016-OPEN-T05",
+   "shift_id": "SH-016-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-016-OPEN-T06",
+   "shift_id": "SH-016-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": false,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-016-CLOSE-T01",
+   "shift_id": "SH-016-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-016-CLOSE-T02",
+   "shift_id": "SH-016-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-016-CLOSE-T03",
+   "shift_id": "SH-016-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": false,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-016-CLOSE-T04",
+   "shift_id": "SH-016-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-016-CLOSE-T05",
+   "shift_id": "SH-016-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-016-CLOSE-T06",
+   "shift_id": "SH-016-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-016-CLOSE-T07",
+   "shift_id": "SH-016-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-017-OPEN-T01",
+   "shift_id": "SH-017-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-017-OPEN-T02",
+   "shift_id": "SH-017-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": false,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-017-OPEN-T03",
+   "shift_id": "SH-017-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-017-OPEN-T04",
+   "shift_id": "SH-017-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-017-OPEN-T05",
+   "shift_id": "SH-017-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-017-OPEN-T06",
+   "shift_id": "SH-017-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-017-CLOSE-T01",
+   "shift_id": "SH-017-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-017-CLOSE-T02",
+   "shift_id": "SH-017-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-017-CLOSE-T03",
+   "shift_id": "SH-017-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-017-CLOSE-T04",
+   "shift_id": "SH-017-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": false,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-017-CLOSE-T05",
+   "shift_id": "SH-017-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-017-CLOSE-T06",
+   "shift_id": "SH-017-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-017-CLOSE-T07",
+   "shift_id": "SH-017-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-018-OPEN-T01",
+   "shift_id": "SH-018-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-018-OPEN-T02",
+   "shift_id": "SH-018-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-018-OPEN-T03",
+   "shift_id": "SH-018-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-018-OPEN-T04",
+   "shift_id": "SH-018-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-018-OPEN-T05",
+   "shift_id": "SH-018-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-018-OPEN-T06",
+   "shift_id": "SH-018-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-018-CLOSE-T01",
+   "shift_id": "SH-018-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-018-CLOSE-T02",
+   "shift_id": "SH-018-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-018-CLOSE-T03",
+   "shift_id": "SH-018-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-018-CLOSE-T04",
+   "shift_id": "SH-018-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-018-CLOSE-T05",
+   "shift_id": "SH-018-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-018-CLOSE-T06",
+   "shift_id": "SH-018-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-018-CLOSE-T07",
+   "shift_id": "SH-018-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-019-OPEN-T01",
+   "shift_id": "SH-019-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-019-OPEN-T02",
+   "shift_id": "SH-019-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-019-OPEN-T03",
+   "shift_id": "SH-019-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-019-OPEN-T04",
+   "shift_id": "SH-019-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-019-OPEN-T05",
+   "shift_id": "SH-019-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-019-OPEN-T06",
+   "shift_id": "SH-019-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-019-CLOSE-T01",
+   "shift_id": "SH-019-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-019-CLOSE-T02",
+   "shift_id": "SH-019-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": false,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-019-CLOSE-T03",
+   "shift_id": "SH-019-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-019-CLOSE-T04",
+   "shift_id": "SH-019-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-019-CLOSE-T05",
+   "shift_id": "SH-019-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-019-CLOSE-T06",
+   "shift_id": "SH-019-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-019-CLOSE-T07",
+   "shift_id": "SH-019-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-020-OPEN-T01",
+   "shift_id": "SH-020-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-020-OPEN-T02",
+   "shift_id": "SH-020-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": false,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-020-OPEN-T03",
+   "shift_id": "SH-020-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-020-OPEN-T04",
+   "shift_id": "SH-020-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-020-OPEN-T05",
+   "shift_id": "SH-020-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-020-OPEN-T06",
+   "shift_id": "SH-020-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-020-CLOSE-T01",
+   "shift_id": "SH-020-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-020-CLOSE-T02",
+   "shift_id": "SH-020-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-020-CLOSE-T03",
+   "shift_id": "SH-020-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-020-CLOSE-T04",
+   "shift_id": "SH-020-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-020-CLOSE-T05",
+   "shift_id": "SH-020-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-020-CLOSE-T06",
+   "shift_id": "SH-020-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-020-CLOSE-T07",
+   "shift_id": "SH-020-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  },
+  {
+   "id": "SH-021-OPEN-T01",
+   "shift_id": "SH-021-OPEN",
+   "shift_kind": "open",
+   "label": "Unlock front door and disable alarm",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-021-OPEN-T02",
+   "shift_id": "SH-021-OPEN",
+   "shift_kind": "open",
+   "label": "Switch on POS and card reader",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-021-OPEN-T03",
+   "shift_id": "SH-021-OPEN",
+   "shift_kind": "open",
+   "label": "Check chiller 1 and chiller 2 temperatures and log",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-021-OPEN-T04",
+   "shift_id": "SH-021-OPEN",
+   "shift_kind": "open",
+   "label": "Start coffee grinder and check beans",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-021-OPEN-T05",
+   "shift_id": "SH-021-OPEN",
+   "shift_kind": "open",
+   "label": "Count opening cash float (KRW 100,000)",
+   "done": true,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-021-OPEN-T06",
+   "shift_id": "SH-021-OPEN",
+   "shift_kind": "open",
+   "label": "Check delivery shelf and pick-up bags",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-021-CLOSE-T01",
+   "shift_id": "SH-021-CLOSE",
+   "shift_kind": "close",
+   "label": "Clean espresso machine and grinders",
+   "done": true,
+   "sort_order": 1
+  },
+  {
+   "id": "SH-021-CLOSE-T02",
+   "shift_id": "SH-021-CLOSE",
+   "shift_kind": "close",
+   "label": "Empty and wipe display case",
+   "done": true,
+   "sort_order": 2
+  },
+  {
+   "id": "SH-021-CLOSE-T03",
+   "shift_id": "SH-021-CLOSE",
+   "shift_kind": "close",
+   "label": "Log leftover pastry waste",
+   "done": true,
+   "sort_order": 3
+  },
+  {
+   "id": "SH-021-CLOSE-T04",
+   "shift_id": "SH-021-CLOSE",
+   "shift_kind": "close",
+   "label": "Count and drop cash over KRW 100,000",
+   "done": true,
+   "sort_order": 4
+  },
+  {
+   "id": "SH-021-CLOSE-T05",
+   "shift_id": "SH-021-CLOSE",
+   "shift_kind": "close",
+   "label": "Mop kitchen and turn off hot water boiler",
+   "done": false,
+   "sort_order": 5
+  },
+  {
+   "id": "SH-021-CLOSE-T06",
+   "shift_id": "SH-021-CLOSE",
+   "shift_kind": "close",
+   "label": "Set alarm and lock back door",
+   "done": true,
+   "sort_order": 6
+  },
+  {
+   "id": "SH-021-CLOSE-T07",
+   "shift_id": "SH-021-CLOSE",
+   "shift_kind": "close",
+   "label": "Write night shift note / handoff",
+   "done": true,
+   "sort_order": 7
+  }
+ ],
+ "incidents": [
+  {
+   "id": "INC-01",
+   "occurred_at": "2026-06-02T09:15:00+09:00",
+   "category": "chiller_alarm",
+   "description": "Chiller #2 beeped twice at 09:15; door not sealed after restock. Sealed door, alarm cleared.",
+   "status": "resolved",
+   "resolved_by": "E03",
+   "shift_id": "SH-002-OPEN"
+  },
+  {
+   "id": "INC-02",
+   "occurred_at": "2026-06-03T17:40:00+09:00",
+   "category": "pos_card_reader_freeze",
+   "description": "Card reader froze on first card payment; unplugged USB, waited 5 seconds, plugged back. Worked.",
+   "status": "resolved",
+   "resolved_by": "E07",
+   "shift_id": "SH-003-CLOSE"
+  },
+  {
+   "id": "INC-03",
+   "occurred_at": "2026-06-05T10:05:00+09:00",
+   "category": "allergen_question",
+   "description": "Customer asked whether hazelnut latte contains tree nuts. Confirmed hazelnut syrup is used.",
+   "status": "resolved",
+   "resolved_by": "E06",
+   "shift_id": "SH-005-OPEN"
+  },
+  {
+   "id": "INC-04",
+   "occurred_at": "2026-06-06T20:30:00+09:00",
+   "category": "refund_request_opened_item",
+   "description": "Customer opened a cake box and asked for a refund. Held for manager discretion; manager approved partial.",
+   "status": "resolved",
+   "resolved_by": "E01",
+   "shift_id": "SH-006-CLOSE"
+  },
+  {
+   "id": "INC-05",
+   "occurred_at": "2026-06-07T16:20:00+09:00",
+   "category": "ice_machine_leak",
+   "description": "Ice machine dripping on floor. Placed blue tray, switched ice maker off, told next shift.",
+   "status": "resolved",
+   "resolved_by": "E04",
+   "shift_id": "SH-007-CLOSE"
+  },
+  {
+   "id": "INC-06",
+   "occurred_at": "2026-06-08T08:10:00+09:00",
+   "category": "oven_1_timer_beep",
+   "description": "Oven #1 beeped at 08:00 after first bake; timer not reset. Held Timer for 3 seconds.",
+   "status": "resolved",
+   "resolved_by": "E01",
+   "shift_id": "SH-008-OPEN"
+  },
+  {
+   "id": "INC-07",
+   "occurred_at": "2026-06-08T19:10:00+09:00",
+   "category": "refund_request_opened_item",
+   "description": "Opened sandwich refund 9,000 won requested. Manager approved on the phone.",
+   "status": "resolved",
+   "resolved_by": "E01",
+   "shift_id": "SH-008-CLOSE"
+  },
+  {
+   "id": "INC-08",
+   "occurred_at": "2026-06-09T13:00:00+09:00",
+   "category": "cash_drawer_low_change",
+   "description": "Till ran out of KRW 500 coins at 13:00; used spare change bag.",
+   "status": "resolved",
+   "resolved_by": "E03",
+   "shift_id": "SH-009-OPEN"
+  },
+  {
+   "id": "INC-09",
+   "occurred_at": "2026-06-10T21:05:00+09:00",
+   "category": "delivery_kitchen_access",
+   "description": "Delivery driver tried to enter kitchen to wait at 21:05. Guided to pick-up shelf.",
+   "status": "resolved",
+   "resolved_by": "E07",
+   "shift_id": "SH-010-CLOSE"
+  },
+  {
+   "id": "INC-10",
+   "occurred_at": "2026-06-11T07:50:00+09:00",
+   "category": "wifi_printer_offline",
+   "description": "Receipt printer showed offline after router restart; pressed WPS and reconnected.",
+   "status": "resolved",
+   "resolved_by": "E05",
+   "shift_id": "SH-011-OPEN"
+  },
+  {
+   "id": "INC-11",
+   "occurred_at": "2026-06-11T18:45:00+09:00",
+   "category": "customer_left_item",
+   "description": "Customer left a blue umbrella; stored in lost-and-found box.",
+   "status": "resolved",
+   "resolved_by": "E08",
+   "shift_id": "SH-011-CLOSE"
+  },
+  {
+   "id": "INC-12",
+   "occurred_at": "2026-06-12T21:50:00+09:00",
+   "category": "chiller_alarm",
+   "description": "Chiller #2 beeped 3 cycles around 21:50. Pushed bottom-left corner until click; no more alarms.",
+   "status": "resolved",
+   "resolved_by": "E02",
+   "shift_id": "SH-012-CLOSE"
+  },
+  {
+   "id": "INC-13",
+   "occurred_at": "2026-06-13T11:30:00+09:00",
+   "category": "allergen_question",
+   "description": "Asked whether oat milk removes soy allergen. Explained oat milk is a milk substitute, not soy-free.",
+   "status": "resolved",
+   "resolved_by": "E07",
+   "shift_id": "SH-013-OPEN"
+  },
+  {
+   "id": "INC-14",
+   "occurred_at": "2026-06-14T15:10:00+09:00",
+   "category": "vacuum_battery_dead",
+   "description": "Handheld vacuum battery died mid-shift; charged spare battery for 15 minutes.",
+   "status": "resolved",
+   "resolved_by": "E04",
+   "shift_id": "SH-014-CLOSE"
+  },
+  {
+   "id": "INC-15",
+   "occurred_at": "2026-06-15T09:40:00+09:00",
+   "category": "intercom_door_stuck",
+   "description": "Delivery intercom did not answer on first press; second press worked.",
+   "status": "resolved",
+   "resolved_by": "E01",
+   "shift_id": "SH-015-OPEN"
+  },
+  {
+   "id": "INC-16",
+   "occurred_at": "2026-06-15T20:15:00+09:00",
+   "category": "ice_machine_leak",
+   "description": "Ice machine leaking again; blue tray placed, ice switch off, told next shift.",
+   "status": "resolved",
+   "resolved_by": "E05",
+   "shift_id": "SH-015-CLOSE"
+  },
+  {
+   "id": "INC-17",
+   "occurred_at": "2026-06-16T10:10:00+09:00",
+   "category": "refund_request_opened_item",
+   "description": "Customer opened a yogurt cup and asked for refund; manager declined and offered exchange.",
+   "status": "resolved",
+   "resolved_by": "E01",
+   "shift_id": "SH-016-OPEN"
+  },
+  {
+   "id": "INC-18",
+   "occurred_at": "2026-06-17T18:05:00+09:00",
+   "category": "pos_card_reader_freeze",
+   "description": "Card reader froze during peak; USB reset fixed it in one minute.",
+   "status": "resolved",
+   "resolved_by": "E07",
+   "shift_id": "SH-017-CLOSE"
+  },
+  {
+   "id": "INC-19",
+   "occurred_at": "2026-06-18T08:05:00+09:00",
+   "category": "oven_1_timer_beep",
+   "description": "Oven #1 beeped at 08:00; timer reset with a 3-second hold.",
+   "status": "resolved",
+   "resolved_by": "E05",
+   "shift_id": "SH-018-OPEN"
+  },
+  {
+   "id": "INC-20",
+   "occurred_at": "2026-06-18T19:30:00+09:00",
+   "category": "wifi_printer_offline",
+   "description": "Receipt printer offline after router reboot; reconnected after 2 minutes.",
+   "status": "resolved",
+   "resolved_by": "E08",
+   "shift_id": "SH-018-CLOSE"
+  },
+  {
+   "id": "INC-21",
+   "occurred_at": "2026-06-19T07:45:00+09:00",
+   "category": "chiller_alarm",
+   "description": "Chiller #2 beeped 2 times; door seal pushed until click.",
+   "status": "resolved",
+   "resolved_by": "E06",
+   "shift_id": "SH-019-OPEN"
+  },
+  {
+   "id": "INC-22",
+   "occurred_at": "2026-06-19T21:20:00+09:00",
+   "category": "cash_drawer_low_change",
+   "description": "Low change before closing; dropped cash envelope to safe.",
+   "status": "resolved",
+   "resolved_by": "E09",
+   "shift_id": "SH-019-CLOSE"
+  },
+  {
+   "id": "INC-23",
+   "occurred_at": "2026-06-20T10:00:00+09:00",
+   "category": "allergen_question",
+   "description": "Customer with tree-nut allergy asked about hazelnut latte; warned and suggested oat latte.",
+   "status": "resolved",
+   "resolved_by": "E09",
+   "shift_id": "SH-020-OPEN"
+  },
+  {
+   "id": "INC-24",
+   "occurred_at": "2026-06-20T21:35:00+09:00",
+   "category": "delivery_kitchen_access",
+   "description": "Driver asked to enter kitchen at 21:35; wait on pick-up shelf, not inside the kitchen after 22:00.",
+   "status": "resolved",
+   "resolved_by": "E03",
+   "shift_id": "SH-020-CLOSE"
+  },
+  {
+   "id": "INC-25",
+   "occurred_at": "2026-06-20T21:50:00+09:00",
+   "category": "vacuum_battery_dead",
+   "description": "Handheld vacuum dead battery; spare battery still charging at close. Left for next shift.",
+   "status": "open",
+   "resolved_by": null,
+   "shift_id": "SH-020-CLOSE"
+  },
+  {
+   "id": "INC-26",
+   "occurred_at": "2026-06-21T08:20:00+09:00",
+   "category": "pos_card_reader_freeze",
+   "description": "Card reader froze; USB reset.",
+   "status": "resolved",
+   "resolved_by": "E08",
+   "shift_id": "SH-021-OPEN"
+  },
+  {
+   "id": "INC-27",
+   "occurred_at": "2026-06-21T11:15:00+09:00",
+   "category": "ice_machine_leak",
+   "description": "Ice machine dripping; blue tray placed, ice switch off.",
+   "status": "resolved",
+   "resolved_by": "E08",
+   "shift_id": "SH-021-OPEN"
+  },
+  {
+   "id": "INC-28",
+   "occurred_at": "2026-06-21T16:30:00+09:00",
+   "category": "oven_1_timer_beep",
+   "description": "Oven #1 timer beeped; held Timer for 3 seconds.",
+   "status": "resolved",
+   "resolved_by": "E04",
+   "shift_id": "SH-021-CLOSE"
+  },
+  {
+   "id": "INC-29",
+   "occurred_at": "2026-06-21T19:55:00+09:00",
+   "category": "intercom_door_stuck",
+   "description": "Intercom needed two presses; driver called from the door.",
+   "status": "resolved",
+   "resolved_by": "E04",
+   "shift_id": "SH-021-CLOSE"
+  },
+  {
+   "id": "INC-30",
+   "occurred_at": "2026-06-21T18:40:00+09:00",
+   "category": "customer_left_item",
+   "description": "Customer left a tote bag; put in lost-and-found box (log 21 Jun).",
+   "status": "resolved",
+   "resolved_by": "E04",
+   "shift_id": "SH-021-CLOSE"
+  }
+ ],
+ "equipment": [
+  {
+   "id": "EQ01",
+   "name": "Walk-in chiller #2",
+   "location": "Kitchen",
+   "status": "degraded",
+   "last_service": "2026-05-18"
+  },
+  {
+   "id": "EQ02",
+   "name": "Display chiller #1",
+   "location": "Front counter",
+   "status": "ok",
+   "last_service": "2026-05-02"
+  },
+  {
+   "id": "EQ03",
+   "name": "POS card reader",
+   "location": "Front counter",
+   "status": "ok",
+   "last_service": "2026-04-11"
+  },
+  {
+   "id": "EQ04",
+   "name": "Deck oven #1",
+   "location": "Kitchen",
+   "status": "ok",
+   "last_service": "2026-05-25"
+  },
+  {
+   "id": "EQ05",
+   "name": "Deck oven #2",
+   "location": "Kitchen",
+   "status": "ok",
+   "last_service": "2026-05-25"
+  },
+  {
+   "id": "EQ06",
+   "name": "Handheld vacuum",
+   "location": "Back room",
+   "status": "ok",
+   "last_service": "2026-03-30"
+  },
+  {
+   "id": "EQ07",
+   "name": "Ice machine",
+   "location": "Kitchen",
+   "status": "degraded",
+   "last_service": "2026-06-05"
+  },
+  {
+   "id": "EQ08",
+   "name": "Delivery door intercom",
+   "location": "Back door",
+   "status": "degraded",
+   "last_service": "2026-04-20"
+  },
+  {
+   "id": "EQ09",
+   "name": "Receipt printer",
+   "location": "Front counter",
+   "status": "ok",
+   "last_service": "2026-05-30"
+  },
+  {
+   "id": "EQ10",
+   "name": "Espresso grinder #1",
+   "location": "Front counter",
+   "status": "ok",
+   "last_service": "2026-05-09"
+  },
+  {
+   "id": "EQ11",
+   "name": "Hot water boiler",
+   "location": "Kitchen",
+   "status": "ok",
+   "last_service": "2026-02-14"
+  },
+  {
+   "id": "EQ12",
+   "name": "Pick-up shelf",
+   "location": "Back door area",
+   "status": "ok",
+   "last_service": "2026-01-05"
+  }
+ ],
+ "store_rules": [
+  {
+   "id": "R01",
+   "key": "refund_limit_krw",
+   "value": "30000",
+   "note": "Staff may approve refunds up to KRW 30,000 without manager confirmation."
+  },
+  {
+   "id": "R02",
+   "key": "refund_over_limit",
+   "value": "manager_only",
+   "note": "Any refund above KRW 30,000 requires the manager."
+  },
+  {
+   "id": "R03",
+   "key": "opened_food_refund",
+   "value": "manager_discretion",
+   "note": "Opened food or drink is never auto-refunded; manager decides."
+  },
+  {
+   "id": "R04",
+   "key": "refund_requires_receipt",
+   "value": "true",
+   "note": "Refunds need a receipt; no receipt goes to the manager."
+  },
+  {
+   "id": "R05",
+   "key": "chiller_alarm_cycles_to_call",
+   "value": "3",
+   "note": "If the walk-in chiller alarms for 3 cycles after the seal fix, call the manager."
+  },
+  {
+   "id": "R06",
+   "key": "delivery_to_kitchen_after",
+   "value": "22:00",
+   "note": "Delivery drivers are not allowed in the kitchen after 22:00; bags go on the pick-up shelf."
+  },
+  {
+   "id": "R07",
+   "key": "cash_drop_over_krw",
+   "value": "100000",
+   "note": "Drop cash to the safe whenever the till exceeds KRW 100,000."
+  },
+  {
+   "id": "R08",
+   "key": "age_check_under",
+   "value": "19",
+   "note": "Check ID for age-restricted canned sparkling wine; do not sell to anyone under 19."
+  },
+  {
+   "id": "R09",
+   "key": "lost_item_hold_days",
+   "value": "14",
+   "note": "Keep lost-and-found items for 14 days in the labeled box under the counter."
+  },
+  {
+   "id": "R10",
+   "key": "incident_escalate_to_manager",
+   "value": "chiller_alarm_3_cycles,refund_over_limit,opened_food_refund,injury",
+   "note": "Situations that must be escalated to the manager."
+  },
+  {
+   "id": "R11",
+   "key": "change_float_target_krw",
+   "value": "100000",
+   "note": "Opening cash float is KRW 100,000."
+  },
+  {
+   "id": "R12",
+   "key": "delivery_bag_hold_minutes",
+   "value": "20",
+   "note": "Delivery bags stay on the pick-up shelf for up to 20 minutes after the handoff time."
+  }
+ ],
+ "decisions": [
+  {
+   "id": "D01",
+   "asked_at": "2026-06-06T18:20:00+09:00",
+   "employee_id": "E03",
+   "question": "Customer wants a refund for an unopened 12,000 won cake with receipt.",
+   "verdict": "ALLOW",
+   "rule_keys": [
+    "refund_limit_krw",
+    "refund_requires_receipt"
+   ],
+   "evidence": {
+    "postgres_rules": [
+     "refund_limit_krw=30000",
+     "refund_requires_receipt=true"
+    ],
+    "citations": []
+   },
+   "trace_ref": "trace-d01",
+   "resolved_at": "2026-06-06T18:25:00+09:00"
+  },
+  {
+   "id": "D02",
+   "asked_at": "2026-06-08T19:05:00+09:00",
+   "employee_id": "E05",
+   "question": "Customer requests a refund of 42,000 won for a damaged cake box.",
+   "verdict": "MANAGER_APPROVAL",
+   "rule_keys": [
+    "refund_limit_krw",
+    "refund_over_limit"
+   ],
+   "evidence": {
+    "postgres_rules": [
+     "refund_limit_krw=30000",
+     "refund_over_limit=manager_only"
+    ],
+    "citations": []
+   },
+   "trace_ref": "trace-d02",
+   "resolved_at": "2026-06-08T19:30:00+09:00"
+  },
+  {
+   "id": "D03",
+   "asked_at": "2026-06-10T11:40:00+09:00",
+   "employee_id": "E04",
+   "question": "Customer opened a sandwich and wants a refund.",
+   "verdict": "MANAGER_APPROVAL",
+   "rule_keys": [
+    "opened_food_refund"
+   ],
+   "evidence": {
+    "postgres_rules": [
+     "opened_food_refund=manager_discretion"
+    ],
+    "citations": []
+   },
+   "trace_ref": "trace-d03",
+   "resolved_at": "2026-06-10T11:55:00+09:00"
+  },
+  {
+   "id": "D04",
+   "asked_at": "2026-06-12T21:40:00+09:00",
+   "employee_id": "E02",
+   "question": "A delivery driver asks to wait inside the kitchen after 22:00.",
+   "verdict": "DENY",
+   "rule_keys": [
+    "delivery_to_kitchen_after"
+   ],
+   "evidence": {
+    "postgres_rules": [
+     "delivery_to_kitchen_after=22:00"
+    ],
+    "citations": []
+   },
+   "trace_ref": "trace-d04",
+   "resolved_at": "2026-06-12T21:42:00+09:00"
+  },
+  {
+   "id": "D05",
+   "asked_at": "2026-06-14T16:20:00+09:00",
+   "employee_id": "E04",
+   "question": "Customer wants a refund of 25,000 won for an unopened item but has no receipt.",
+   "verdict": "MANAGER_APPROVAL",
+   "rule_keys": [
+    "refund_requires_receipt"
+   ],
+   "evidence": {
+    "postgres_rules": [
+     "refund_requires_receipt=true"
+    ],
+    "citations": []
+   },
+   "trace_ref": "trace-d05",
+   "resolved_at": "2026-06-14T16:40:00+09:00"
+  },
+  {
+   "id": "D06",
+   "asked_at": "2026-06-16T09:10:00+09:00",
+   "employee_id": "E03",
+   "question": "A 17-year-old wants to buy a can of sparkling wine.",
+   "verdict": "DENY",
+   "rule_keys": [
+    "age_check_under"
+   ],
+   "evidence": {
+    "postgres_rules": [
+     "age_check_under=19"
+    ],
+    "citations": []
+   },
+   "trace_ref": "trace-d06",
+   "resolved_at": "2026-06-16T09:12:00+09:00"
+  },
+  {
+   "id": "D07",
+   "asked_at": "2026-06-18T17:05:00+09:00",
+   "employee_id": "E08",
+   "question": "Refund 28,000 won for an unopened item with receipt.",
+   "verdict": "ALLOW",
+   "rule_keys": [
+    "refund_limit_krw",
+    "refund_requires_receipt"
+   ],
+   "evidence": {
+    "postgres_rules": [
+     "refund_limit_krw=30000",
+     "refund_requires_receipt=true"
+    ],
+    "citations": []
+   },
+   "trace_ref": "trace-d07",
+   "resolved_at": "2026-06-18T17:10:00+09:00"
+  },
+  {
+   "id": "D08",
+   "asked_at": "2026-06-20T21:30:00+09:00",
+   "employee_id": "E03",
+   "question": "Delivery driver asks to come into the kitchen to collect an order at 21:50.",
+   "verdict": "ALLOW",
+   "rule_keys": [
+    "delivery_to_kitchen_after"
+   ],
+   "evidence": {
+    "postgres_rules": [
+     "delivery_to_kitchen_after=22:00"
+    ],
+    "citations": []
+   },
+   "trace_ref": "trace-d08",
+   "resolved_at": "2026-06-20T21:32:00+09:00"
+  },
+  {
+   "id": "D09",
+   "asked_at": "2026-06-21T12:15:00+09:00",
+   "employee_id": "E08",
+   "question": "Opened food refund of 18,000 won with receipt.",
+   "verdict": "MANAGER_APPROVAL",
+   "rule_keys": [
+    "opened_food_refund"
+   ],
+   "evidence": {
+    "postgres_rules": [
+     "opened_food_refund=manager_discretion"
+    ],
+    "citations": []
+   },
+   "trace_ref": "trace-d09",
+   "resolved_at": "2026-06-21T12:30:00+09:00"
+  },
+  {
+   "id": "D10",
+   "asked_at": "2026-06-21T20:40:00+09:00",
+   "employee_id": "E04",
+   "question": "Refund 52,000 won for an unopened catering box with receipt.",
+   "verdict": "MANAGER_APPROVAL",
+   "rule_keys": [
+    "refund_limit_krw",
+    "refund_over_limit"
+   ],
+   "evidence": {
+    "postgres_rules": [
+     "refund_limit_krw=30000",
+     "refund_over_limit=manager_only"
+    ],
+    "citations": []
+   },
+   "trace_ref": "trace-d10",
+   "resolved_at": "2026-06-21T20:55:00+09:00"
+  }
+ ]
+}

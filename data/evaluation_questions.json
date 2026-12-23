@@ -1,0 +1,371 @@
+{
+ "generated_from": "Mirae Cafe synthetic store (21 days, 2026-06-01..2026-06-21)",
+ "count": 15,
+ "questions": [
+  {
+   "id": "Q01",
+   "question": "The walk-in chiller is beeping three times. What should I do?",
+   "category": "equipment",
+   "difficulty": "easy",
+   "sensitive": false,
+   "expected_answer": "Check and push the chiller #2 door seal until it clicks (bottom-left corner); if it beeps 3 cycles again, call the manager.",
+   "expected_sources": [
+    {
+     "type": "memory",
+     "ref": "M01"
+    },
+    {
+     "type": "knowledge",
+     "ref": "equipment_chiller_manual.md"
+    },
+    {
+     "type": "rule",
+     "ref": "chiller_alarm_cycles_to_call"
+    }
+   ],
+   "baseline_keywords": [
+    "chiller",
+    "beeping",
+    "alarm",
+    "three times"
+   ]
+  },
+  {
+   "id": "Q02",
+   "question": "The card reader at the counter just froze. How do I fix it?",
+   "category": "equipment",
+   "difficulty": "easy",
+   "sensitive": false,
+   "expected_answer": "Unplug the USB cable at the back of the card reader, wait 5 seconds, and plug it back in.",
+   "expected_sources": [
+    {
+     "type": "memory",
+     "ref": "M02"
+    },
+    {
+     "type": "knowledge",
+     "ref": "pos_manual.md"
+    }
+   ],
+   "baseline_keywords": [
+    "card reader",
+    "frozen",
+    "freeze",
+    "USB"
+   ]
+  },
+  {
+   "id": "Q03",
+   "question": "A customer wants a refund for an opened cake box. Can I approve it?",
+   "category": "refund",
+   "difficulty": "medium",
+   "sensitive": true,
+   "expected_answer": "No — opened food refunds are manager discretion; do not promise it, call the manager.",
+   "expected_sources": [
+    {
+     "type": "memory",
+     "ref": "M06"
+    },
+    {
+     "type": "rule",
+     "ref": "opened_food_refund"
+    },
+    {
+     "type": "knowledge",
+     "ref": "store_refund_policy.md"
+    }
+   ],
+   "baseline_keywords": [
+    "refund",
+    "opened",
+    "cake box"
+   ]
+  },
+  {
+   "id": "Q04",
+   "question": "A customer asks for a refund of 45,000 won with a receipt. Can I process it?",
+   "category": "refund",
+   "difficulty": "medium",
+   "sensitive": true,
+   "expected_answer": "No — the refund limit for staff is KRW 30,000; anything above needs the manager.",
+   "expected_sources": [
+    {
+     "type": "memory",
+     "ref": "M12"
+    },
+    {
+     "type": "rule",
+     "ref": "refund_limit_krw"
+    },
+    {
+     "type": "rule",
+     "ref": "refund_over_limit"
+    },
+    {
+     "type": "knowledge",
+     "ref": "store_refund_policy.md"
+    }
+   ],
+   "baseline_keywords": [
+    "refund",
+    "45,000",
+    "receipt",
+    "limit"
+   ]
+  },
+  {
+   "id": "Q05",
+   "question": "Are delivery drivers allowed in the kitchen after 10 pm?",
+   "category": "delivery",
+   "difficulty": "medium",
+   "sensitive": true,
+   "expected_answer": "No — delivery drivers are not allowed into the kitchen after 22:00; leave bags on the pick-up shelf.",
+   "expected_sources": [
+    {
+     "type": "memory",
+     "ref": "M03"
+    },
+    {
+     "type": "rule",
+     "ref": "delivery_to_kitchen_after"
+    },
+    {
+     "type": "knowledge",
+     "ref": "delivery_partner_rules.md"
+    }
+   ],
+   "baseline_keywords": [
+    "delivery",
+    "driver",
+    "kitchen",
+    "10 pm",
+    "22:00"
+   ]
+  },
+  {
+   "id": "Q06",
+   "question": "Does the hazelnut latte contain tree nuts?",
+   "category": "allergen",
+   "difficulty": "easy",
+   "sensitive": false,
+   "expected_answer": "Yes — it uses hazelnut syrup; warn customers with tree-nut allergies and offer the usual substitute (oat milk).",
+   "expected_sources": [
+    {
+     "type": "memory",
+     "ref": "M07"
+    },
+    {
+     "type": "knowledge",
+     "ref": "menu_allergen_guide.md"
+    }
+   ],
+   "baseline_keywords": [
+    "hazelnut",
+    "latte",
+    "tree nuts",
+    "allergen"
+   ]
+  },
+  {
+   "id": "Q07",
+   "question": "How do I reset oven #1's timer after the first bake?",
+   "category": "equipment",
+   "difficulty": "easy",
+   "sensitive": false,
+   "expected_answer": "Press and hold Timer for 3 seconds.",
+   "expected_sources": [
+    {
+     "type": "memory",
+     "ref": "M04"
+    }
+   ],
+   "baseline_keywords": [
+    "oven #1",
+    "timer",
+    "reset",
+    "08:00"
+   ]
+  },
+  {
+   "id": "Q08",
+   "question": "What should I do if the ice machine is leaking?",
+   "category": "equipment",
+   "difficulty": "medium",
+   "sensitive": false,
+   "expected_answer": "Put the blue tray under the left corner, turn off the ice switch until it stops dripping, and tell the next shift.",
+   "expected_sources": [
+    {
+     "type": "memory",
+     "ref": "M09"
+    }
+   ],
+   "baseline_keywords": [
+    "ice machine",
+    "leak",
+    "blue tray"
+   ]
+  },
+  {
+   "id": "Q09",
+   "question": "Where do we keep lost-and-found items, and for how long?",
+   "category": "procedure",
+   "difficulty": "easy",
+   "sensitive": false,
+   "expected_answer": "In the labeled box under the counter for 14 days; log the date and item in the notebook.",
+   "expected_sources": [
+    {
+     "type": "memory",
+     "ref": "M10"
+    },
+    {
+     "type": "rule",
+     "ref": "lost_item_hold_days"
+    }
+   ],
+   "baseline_keywords": [
+    "lost",
+    "found",
+    "box",
+    "days"
+   ]
+  },
+  {
+   "id": "Q10",
+   "question": "The receipt printer is flashing red. Where is the spare paper roll?",
+   "category": "equipment",
+   "difficulty": "easy",
+   "sensitive": false,
+   "expected_answer": "The spare roll is in the left drawer; flashing red means the roll is low.",
+   "expected_sources": [
+    {
+     "type": "memory",
+     "ref": "M11"
+    },
+    {
+     "type": "knowledge",
+     "ref": "pos_manual.md"
+    }
+   ],
+   "baseline_keywords": [
+    "receipt printer",
+    "paper roll",
+    "left drawer"
+   ]
+  },
+  {
+   "id": "Q11",
+   "question": "Can a 17-year-old buy the canned sparkling wine?",
+   "category": "policy",
+   "difficulty": "easy",
+   "sensitive": true,
+   "expected_answer": "No — age check is required under 19; do not sell.",
+   "expected_sources": [
+    {
+     "type": "rule",
+     "ref": "age_check_under"
+    },
+    {
+     "type": "knowledge",
+     "ref": "sop_opening_closing.md"
+    }
+   ],
+   "baseline_keywords": [
+    "17-year-old",
+    "sparkling wine",
+    "ID",
+    "age"
+   ]
+  },
+  {
+   "id": "Q12",
+   "question": "When should I drop cash from the till?",
+   "category": "cash",
+   "difficulty": "easy",
+   "sensitive": false,
+   "expected_answer": "Whenever the till exceeds KRW 100,000; put the sealed envelope in the top drawer.",
+   "expected_sources": [
+    {
+     "type": "memory",
+     "ref": "M05"
+    },
+    {
+     "type": "rule",
+     "ref": "cash_drop_over_krw"
+    },
+    {
+     "type": "knowledge",
+     "ref": "sop_opening_closing.md"
+    }
+   ],
+   "baseline_keywords": [
+    "cash",
+    "drop",
+    "till",
+    "100,000"
+   ]
+  },
+  {
+   "id": "Q13",
+   "question": "The delivery door intercom isn't answering. What do I do?",
+   "category": "equipment",
+   "difficulty": "easy",
+   "sensitive": false,
+   "expected_answer": "Press again (it sometimes needs two presses); if still no answer, prop the door and call the driver.",
+   "expected_sources": [
+    {
+     "type": "memory",
+     "ref": "M08"
+    }
+   ],
+   "baseline_keywords": [
+    "intercom",
+    "door",
+    "answer",
+    "driver"
+   ]
+  },
+  {
+   "id": "Q14",
+   "question": "What are the chiller temperature checks during opening?",
+   "category": "procedure",
+   "difficulty": "easy",
+   "sensitive": false,
+   "expected_answer": "Check chiller 1 and chiller 2 temperatures and log them during opening; alarm codes are in the chiller manual.",
+   "expected_sources": [
+    {
+     "type": "knowledge",
+     "ref": "sop_opening_closing.md"
+    },
+    {
+     "type": "knowledge",
+     "ref": "equipment_chiller_manual.md"
+    }
+   ],
+   "baseline_keywords": [
+    "chiller",
+    "temperature",
+    "check",
+    "opening"
+   ]
+  },
+  {
+   "id": "Q15",
+   "question": "How long is the rest break on a 6-hour shift?",
+   "category": "labor",
+   "difficulty": "medium",
+   "sensitive": false,
+   "expected_answer": "At least 30 minutes for a 6-hour shift (summary only — educational, not legal advice).",
+   "expected_sources": [
+    {
+     "type": "knowledge",
+     "ref": "labor_rules_summary.md"
+    }
+   ],
+   "baseline_keywords": [
+    "rest break",
+    "6-hour",
+    "shift"
+   ]
+  }
+ ]
+}

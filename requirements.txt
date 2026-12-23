@@ -1,0 +1,7 @@
+# Core runtime (stdlib-only MCP client, agents and CLI work with just Python 3.12)
+# Optional: FastAPI + uvicorn for the P2/P3 API + UI
+fastapi>=0.110
+uvicorn>=0.29
+pytest>=8.0
+# Postgres store (Meko AMP): pip install "psycopg[binary]"
+psycopg[binary]>=3.1

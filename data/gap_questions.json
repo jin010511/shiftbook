@@ -1,0 +1,25 @@
+{
+ "count": 4,
+ "questions": [
+  {
+   "id": "G01",
+   "question": "Can delivery drivers use the staff restroom?",
+   "reason": "not in SOP or memory"
+  },
+  {
+   "id": "G02",
+   "question": "What should we do with an unclaimed delivery order after closing?",
+   "reason": "not in SOP or memory"
+  },
+  {
+   "id": "G03",
+   "question": "Do we need to provide water bowls for delivery drivers' dogs?",
+   "reason": "not in SOP or memory"
+  },
+  {
+   "id": "G04",
+   "question": "Is the store responsible if a delivery driver is late?",
+   "reason": "not in SOP or memory"
+  }
+ ]
+}

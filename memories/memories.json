@@ -1,0 +1,305 @@
+{
+ "store": "Mirae Cafe",
+ "synthetic": true,
+ "count": 20,
+ "promoted_candidates": 12,
+ "private_count": 8,
+ "memories": [
+  {
+   "id": "M01",
+   "status": "promoted",
+   "author_employee_id": "E05",
+   "created_on": "2026-06-12",
+   "promoted_on": "2026-06-13",
+   "claim_type": "equipment_quirk",
+   "text": "Chiller #2 beeps 3 times when the door isn't sealed. Push the bottom-left corner until it clicks; if it beeps 3 cycles again, call the manager.",
+   "source_conversation": "conv-shift-2026-06-12-close",
+   "tags": [
+    "chiller",
+    "chiller_2",
+    "alarm"
+   ]
+  },
+  {
+   "id": "M02",
+   "status": "promoted",
+   "author_employee_id": "E07",
+   "created_on": "2026-06-18",
+   "promoted_on": "2026-06-19",
+   "claim_type": "equipment_quirk",
+   "text": "POS card reader freezes: unplug the USB cable at the back, wait 5 seconds, plug it back — solved in 1 minute on Jun 3, Jun 17 and Jun 21.",
+   "source_conversation": "conv-shift-2026-06-18-close",
+   "tags": [
+    "pos",
+    "card_reader",
+    "freeze"
+   ]
+  },
+  {
+   "id": "M03",
+   "status": "promoted",
+   "author_employee_id": "E03",
+   "created_on": "2026-06-20",
+   "promoted_on": "2026-06-21",
+   "claim_type": "manager_ruling",
+   "text": "Delivery drivers are not allowed into the kitchen after 22:00 (manager ruling, Jun 20). Leave bags on the pick-up shelf.",
+   "source_conversation": "conv-shift-2026-06-20-close",
+   "tags": [
+    "delivery",
+    "kitchen",
+    "22:00"
+   ]
+  },
+  {
+   "id": "M04",
+   "status": "promoted",
+   "author_employee_id": "E01",
+   "created_on": "2026-06-08",
+   "promoted_on": "2026-06-08",
+   "claim_type": "equipment_quirk",
+   "text": "Oven #1 beeps at 08:00 if the timer isn't reset after the first bake; press and hold Timer for 3 seconds.",
+   "source_conversation": "conv-shift-2026-06-08-open",
+   "tags": [
+    "oven_1",
+    "timer",
+    "beep"
+   ]
+  },
+  {
+   "id": "M05",
+   "status": "promoted",
+   "author_employee_id": "E05",
+   "created_on": "2026-06-09",
+   "promoted_on": "2026-06-10",
+   "claim_type": "procedure",
+   "text": "Drop cash to the safe whenever the till exceeds KRW 100,000; put the sealed drop envelope in the top drawer.",
+   "source_conversation": "conv-shift-2026-06-09-open",
+   "tags": [
+    "cash",
+    "drop",
+    "safe"
+   ]
+  },
+  {
+   "id": "M06",
+   "status": "promoted",
+   "author_employee_id": "E01",
+   "created_on": "2026-06-06",
+   "promoted_on": "2026-06-07",
+   "claim_type": "manager_ruling",
+   "text": "Opened food refunds always need a manager decision — never promise a refund for opened food before the manager approves.",
+   "source_conversation": "conv-shift-2026-06-06-close",
+   "tags": [
+    "refund",
+    "opened_food",
+    "manager"
+   ]
+  },
+  {
+   "id": "M07",
+   "status": "promoted",
+   "author_employee_id": "E04",
+   "created_on": "2026-06-05",
+   "promoted_on": "2026-06-06",
+   "claim_type": "tip",
+   "text": "Hazelnut latte uses hazelnut syrup — warn customers with tree-nut allergies; oat milk is the usual substitute.",
+   "source_conversation": "conv-shift-2026-06-05-open",
+   "tags": [
+    "allergen",
+    "hazelnut",
+    "tree_nut"
+   ]
+  },
+  {
+   "id": "M08",
+   "status": "promoted",
+   "author_employee_id": "E01",
+   "created_on": "2026-06-15",
+   "promoted_on": "2026-06-16",
+   "claim_type": "equipment_quirk",
+   "text": "The delivery door intercom sometimes needs two presses; if it still doesn't answer, prop the door and call the driver.",
+   "source_conversation": "conv-shift-2026-06-15-open",
+   "tags": [
+    "intercom",
+    "back_door",
+    "delivery"
+   ]
+  },
+  {
+   "id": "M09",
+   "status": "promoted",
+   "author_employee_id": "E08",
+   "created_on": "2026-06-07",
+   "promoted_on": "2026-06-08",
+   "claim_type": "equipment_quirk",
+   "text": "Ice machine leak: put the blue tray under the left corner and turn off the ice switch until it stops dripping; tell the next shift.",
+   "source_conversation": "conv-shift-2026-06-07-close",
+   "tags": [
+    "ice_machine",
+    "leak",
+    "blue_tray"
+   ]
+  },
+  {
+   "id": "M10",
+   "status": "promoted",
+   "author_employee_id": "E06",
+   "created_on": "2026-06-11",
+   "promoted_on": "2026-06-12",
+   "claim_type": "procedure",
+   "text": "Lost items: keep for 14 days in the labeled box under the counter; log the date and item in the notebook.",
+   "source_conversation": "conv-shift-2026-06-11-close",
+   "tags": [
+    "lost_and_found",
+    "box",
+    "14_days"
+   ]
+  },
+  {
+   "id": "M11",
+   "status": "promoted",
+   "author_employee_id": "E03",
+   "created_on": "2026-06-11",
+   "promoted_on": "2026-06-12",
+   "claim_type": "procedure",
+   "text": "Receipt printer paper: the spare roll is in the left drawer; the printer icons flash red when the roll is low.",
+   "source_conversation": "conv-shift-2026-06-11-open",
+   "tags": [
+    "receipt_printer",
+    "paper",
+    "left_drawer"
+   ]
+  },
+  {
+   "id": "M12",
+   "status": "promoted",
+   "author_employee_id": "E05",
+   "created_on": "2026-06-08",
+   "promoted_on": "2026-06-09",
+   "claim_type": "manager_ruling",
+   "text": "Refund over KRW 30,000 needs the manager; tell the customer you will call the manager and collect the receipt first.",
+   "source_conversation": "conv-shift-2026-06-08-close",
+   "tags": [
+    "refund",
+    "limit",
+    "30000",
+    "manager"
+   ]
+  },
+  {
+   "id": "M13",
+   "status": "private",
+   "author_employee_id": "E08",
+   "created_on": "2026-06-14",
+   "promoted_on": null,
+   "claim_type": "tip",
+   "text": "The spare vacuum battery is under the register; charge it for 15 minutes max.",
+   "source_conversation": "conv-shift-2026-06-14-close",
+   "tags": [
+    "vacuum",
+    "battery"
+   ]
+  },
+  {
+   "id": "M14",
+   "status": "private",
+   "author_employee_id": "E07",
+   "created_on": "2026-06-16",
+   "promoted_on": null,
+   "claim_type": "customer_pattern",
+   "text": "Mr. Park (7:10am regular) pays cash in KRW 1,000 notes — keep three KRW 500 coins on Mondays.",
+   "source_conversation": "conv-shift-2026-06-16-open",
+   "tags": [
+    "customer",
+    "change",
+    "monday"
+   ]
+  },
+  {
+   "id": "M15",
+   "status": "private",
+   "author_employee_id": "E08",
+   "created_on": "2026-06-14",
+   "promoted_on": null,
+   "claim_type": "equipment_quirk",
+   "text": "Handheld vacuum loses suction when the filter is full — tap the filter out in the back room.",
+   "source_conversation": "conv-shift-2026-06-14-close",
+   "tags": [
+    "vacuum",
+    "filter"
+   ]
+  },
+  {
+   "id": "M16",
+   "status": "private",
+   "author_employee_id": "E04",
+   "created_on": "2026-06-13",
+   "promoted_on": null,
+   "claim_type": "equipment_quirk",
+   "text": "When the left oven tray sticks, lift the right edge first.",
+   "source_conversation": "conv-shift-2026-06-13-open",
+   "tags": [
+    "oven",
+    "tray"
+   ]
+  },
+  {
+   "id": "M17",
+   "status": "private",
+   "author_employee_id": "E01",
+   "created_on": "2026-06-19",
+   "promoted_on": null,
+   "claim_type": "team",
+   "text": "New staff Hana starts on Jun 19 close with Seo-yeon; her first solo open is Jun 20.",
+   "source_conversation": "conv-shift-2026-06-19-open",
+   "tags": [
+    "onboarding",
+    "hana"
+   ]
+  },
+  {
+   "id": "M18",
+   "status": "private",
+   "author_employee_id": "E06",
+   "created_on": "2026-06-15",
+   "promoted_on": null,
+   "claim_type": "customer_pattern",
+   "text": "A customer left a blue umbrella on Jun 15; it is in the lost-and-found box.",
+   "source_conversation": "conv-shift-2026-06-11-close",
+   "tags": [
+    "lost_and_found",
+    "umbrella"
+   ]
+  },
+  {
+   "id": "M19",
+   "status": "private",
+   "author_employee_id": "E03",
+   "created_on": "2026-06-13",
+   "promoted_on": null,
+   "claim_type": "customer_pattern",
+   "text": "Saturday morning rush peaks around 09:30–10:30; pre-fill cups and lids before 09:00.",
+   "source_conversation": "conv-shift-2026-06-13-open",
+   "tags": [
+    "rush",
+    "saturday",
+    "prep"
+   ]
+  },
+  {
+   "id": "M20",
+   "status": "private",
+   "author_employee_id": "E01",
+   "created_on": "2026-06-10",
+   "promoted_on": null,
+   "claim_type": "team",
+   "text": "The manager usually answers calls fastest between 14:30 and 16:00.",
+   "source_conversation": "conv-shift-2026-06-10-open",
+   "tags": [
+    "manager",
+    "call",
+    "availability"
+   ]
+  }
+ ]
+}
