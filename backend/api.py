@@ -26,7 +26,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Response
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
@@ -34,6 +34,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .agents.scribe import DEBRIEF_QUESTIONS
 from .meko_fake import FakeMeko
 from .meko_mcp import from_env
+from .report import build_audit_markdown
 from .shiftbook import Shiftbook
 from .store import JsonStore
 
@@ -43,7 +44,7 @@ DATA_DIR = APP_DIR / "data"
 MEMORIES_FILE = APP_DIR / "memories" / "memories.json"
 GAP_FILE = DATA_DIR / "gap_questions.json"
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 DATAPACK_NAME = "shiftbook-mirae (synthetic)"
 KIND_ORDER = {"open": 0, "close": 1}
 NEW_HIRE_DAYS = 14
@@ -1139,6 +1140,37 @@ def create_app(
                 "gaps_resolved": sum(1 for g in state.gaps if g["status"] == "resolved"),
             },
         }
+
+    @app.get("/api/audit/report")
+    def audit_report() -> Response:
+        """Markdown audit report generated from the audit log + decision traces."""
+        payload = audit(None)
+        cards: list[dict[str, Any]] = []
+        for d in payload["decisions"]:
+            card = state.decision_cards.get(d["id"])
+            if card is not None:
+                try:
+                    explanation = state.sb.auditor.explain(card)
+                except Exception:
+                    explanation = None
+                cards.append({**card, "explanation": explanation})
+        cards.sort(key=lambda c: _norm_ts(c.get("asked_at")), reverse=True)
+        md = build_audit_markdown(
+            payload,
+            meta={
+                "generated_at": _now_iso(),
+                "version": VERSION,
+                "meko_mode": state.meko_mode,
+                "datapack": DATAPACK_NAME,
+                "demo_date": state.demo_date,
+            },
+            cards=cards,
+        )
+        return Response(
+            content=md,
+            media_type="text/markdown; charset=utf-8",
+            headers={"Content-Disposition": 'attachment; filename="shiftbook-audit-report.md"'},
+        )
 
     # -- static web UI ------------------------------------------------------
     if FRONTEND_DIR.exists():

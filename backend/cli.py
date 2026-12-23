@@ -4,6 +4,7 @@
     python -m backend.cli demo --meko local           # real local Meko (MEKO_LOCAL_TOKEN + MEKO_DATAPACK_ID)
     python -m backend.cli demo --meko local --seed    # seed KB/memories into local Meko first
     python -m backend.cli ask "The walk-in chiller is beeping three times. What should I do?" --employee E09
+    python -m backend.cli report --out audit-report.md     # Markdown audit report from the audit log + traces
 
 Environment for real Meko:
     MEKO_MODE=cloud|local  MEKO_DATAPACK_ID=<uuid>  MEKO_API_KEY / MEKO_LOCAL_TOKEN (vault secrets)
@@ -116,6 +117,24 @@ def cmd_status(args) -> int:
     return 0
 
 
+def cmd_report(args) -> int:
+    """Render the Markdown audit report (same endpoint as /api/audit/report)."""
+    from fastapi.testclient import TestClient
+
+    from .api import create_app
+
+    app = create_app(meko_mode=args.meko)
+    with TestClient(app) as client:
+        res = client.get("/api/audit/report")
+    res.raise_for_status()
+    if args.out:
+        Path(args.out).write_text(res.text, encoding="utf-8")
+        print(f"wrote {args.out} ({len(res.text)} chars)")
+    else:
+        print(res.text)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="shiftbook")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -132,6 +151,11 @@ def main(argv: list[str] | None = None) -> int:
 
     p_status = sub.add_parser("status", help="show the synthetic store summary")
     p_status.set_defaults(func=cmd_status)
+
+    p_report = sub.add_parser("report", help="render the Markdown audit report from the audit log + traces")
+    p_report.add_argument("--meko", choices=["fake", "local", "cloud"], default="fake")
+    p_report.add_argument("--out", default="", help="write the report to this file instead of stdout")
+    p_report.set_defaults(func=cmd_report)
 
     args = parser.parse_args(argv)
     try:

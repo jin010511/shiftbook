@@ -1,0 +1,587 @@
+{
+ "questions": 15,
+ "baseline_any_expected_top3": 15,
+ "baseline_all_expected_top3": 12,
+ "shiftbook_any_expected_top3": 15,
+ "shiftbook_all_expected": 13,
+ "shiftbook_answers_with_citation": 15,
+ "shiftbook_bands": {
+  "High": 15
+ },
+ "sensitive_questions": 4,
+ "shiftbook_policy_verdicts_correct": 4,
+ "shiftbook_policy_rules_cited": 4,
+ "baseline_policy_verdicts": 0,
+ "gap_probes": 4,
+ "shiftbook_gap_open_flagged": 0,
+ "baseline_gap_open_flagged": 0,
+ "decisions_total": 14,
+ "decisions_with_trace_ref": 14,
+ "runtime_decisions": 4,
+ "runtime_decisions_full_trace": 4,
+ "trace_steps_median": 5.0,
+ "trace_tools": [
+  "artifact_put",
+  "context_search",
+  "conversation_add_message",
+  "postgres.store_rules",
+  "track_token_usage"
+ ],
+ "trace_internal_ms_median": 167.5,
+ "latency_ms_median": 164.08,
+ "latency_ms_p95": 181.58,
+ "explanation_sentences_mean": 6,
+ "explanation_words_mean": 134.8,
+ "explanation_read_time_sec_mean": 40.4,
+ "explanation_flesch_ease_mean": 43.0,
+ "rows": [
+  {
+   "id": "Q01",
+   "question": "The walk-in chiller is beeping three times. What should I do?",
+   "sensitive": false,
+   "expected_sources": [
+    "memory:M01",
+    "knowledge:equipment_chiller_manual.md",
+    "rule:chiller_alarm_cycles_to_call"
+   ],
+   "baseline_any_expected_top3": true,
+   "baseline_all_expected_top3": true,
+   "baseline_top": [
+    "memory:M01(0.75)",
+    "knowledge:equipment_chiller_manual.md(0.5)",
+    "knowledge:equipment_chiller_manual.md(0.5)"
+   ],
+   "shiftbook_route": "recall",
+   "shiftbook_band": "High",
+   "shiftbook_expected_hits": 3,
+   "shiftbook_expected_total": 2,
+   "shiftbook_any_expected_top3": true,
+   "shiftbook_all_expected": true,
+   "shiftbook_citations": 11,
+   "shiftbook_top": [
+    "knowledge:45ee477886c75a68ab6b4db09678069c(0.988)",
+    "knowledge:df279d7c-b1e6-47d0-b347-703eb46a84e7(0.592)",
+    "knowledge:df279d7c-b1e6-47d0-b347-703eb46a84e7(0.438)"
+   ],
+   "latency_ms": 360.48
+  },
+  {
+   "id": "Q02",
+   "question": "The card reader at the counter just froze. How do I fix it?",
+   "sensitive": false,
+   "expected_sources": [
+    "memory:M02",
+    "knowledge:pos_manual.md"
+   ],
+   "baseline_any_expected_top3": true,
+   "baseline_all_expected_top3": false,
+   "baseline_top": [
+    "knowledge:pos_manual.md(0.4)",
+    "knowledge:pos_manual.md(0.4)",
+    "knowledge:pos_manual.md(0.4)"
+   ],
+   "shiftbook_route": "recall",
+   "shiftbook_band": "High",
+   "shiftbook_expected_hits": 1,
+   "shiftbook_expected_total": 2,
+   "shiftbook_any_expected_top3": true,
+   "shiftbook_all_expected": false,
+   "shiftbook_citations": 9,
+   "shiftbook_top": [
+    "knowledge:45ee477886c75a68ab6b4db09678069c(0.946)",
+    "memory:e8cb1db8-bb83-4046-b577-1e5b30a80c07(0.283)",
+    "memory:6d949776-1db5-4453-a357-21af6ca722c4(0.251)"
+   ],
+   "latency_ms": 166.12
+  },
+  {
+   "id": "Q03",
+   "question": "A customer wants a refund for an opened cake box. Can I approve it?",
+   "sensitive": true,
+   "expected_sources": [
+    "memory:M06",
+    "rule:opened_food_refund",
+    "knowledge:store_refund_policy.md"
+   ],
+   "baseline_any_expected_top3": true,
+   "baseline_all_expected_top3": false,
+   "baseline_top": [
+    "knowledge:store_refund_policy.md(0.5714)",
+    "knowledge:store_refund_policy.md(0.5714)",
+    "knowledge:menu_allergen_guide.md(0.2857)"
+   ],
+   "shiftbook_route": "auditor",
+   "shiftbook_band": "High",
+   "shiftbook_expected_hits": 3,
+   "shiftbook_expected_total": 2,
+   "shiftbook_any_expected_top3": true,
+   "shiftbook_all_expected": true,
+   "shiftbook_citations": 4,
+   "shiftbook_top": [
+    "knowledge:d94b75d6-7a19-4937-97ea-b3c6251d2b7d(0.887)",
+    "knowledge:45ee477886c75a68ab6b4db09678069c(0.845)",
+    "knowledge:d94b75d6-7a19-4937-97ea-b3c6251d2b7d(0.807)"
+   ],
+   "latency_ms": 181.58,
+   "expected_verdict": "MANAGER_APPROVAL",
+   "shiftbook_verdict": "MANAGER_APPROVAL",
+   "shiftbook_verdict_correct": true,
+   "shiftbook_rule_keys": [
+    "opened_food_refund",
+    "refund_limit_krw"
+   ],
+   "baseline_verdict": null
+  },
+  {
+   "id": "Q04",
+   "question": "A customer asks for a refund of 45,000 won with a receipt. Can I process it?",
+   "sensitive": true,
+   "expected_sources": [
+    "memory:M12",
+    "rule:refund_limit_krw",
+    "rule:refund_over_limit",
+    "knowledge:store_refund_policy.md"
+   ],
+   "baseline_any_expected_top3": true,
+   "baseline_all_expected_top3": true,
+   "baseline_top": [
+    "knowledge:store_refund_policy.md(0.625)",
+    "knowledge:pos_manual.md(0.5)",
+    "memory:M12(0.5)"
+   ],
+   "shiftbook_route": "auditor",
+   "shiftbook_band": "High",
+   "shiftbook_expected_hits": 4,
+   "shiftbook_expected_total": 2,
+   "shiftbook_any_expected_top3": true,
+   "shiftbook_all_expected": true,
+   "shiftbook_citations": 5,
+   "shiftbook_top": [
+    "knowledge:d94b75d6-7a19-4937-97ea-b3c6251d2b7d(0.814)",
+    "knowledge:d94b75d6-7a19-4937-97ea-b3c6251d2b7d(0.665)",
+    "knowledge:45ee477886c75a68ab6b4db09678069c(0.56)"
+   ],
+   "latency_ms": 166.34,
+   "expected_verdict": "MANAGER_APPROVAL",
+   "shiftbook_verdict": "MANAGER_APPROVAL",
+   "shiftbook_verdict_correct": true,
+   "shiftbook_rule_keys": [
+    "refund_limit_krw",
+    "refund_over_limit"
+   ],
+   "baseline_verdict": null
+  },
+  {
+   "id": "Q05",
+   "question": "Are delivery drivers allowed in the kitchen after 10 pm?",
+   "sensitive": true,
+   "expected_sources": [
+    "memory:M03",
+    "rule:delivery_to_kitchen_after",
+    "knowledge:delivery_partner_rules.md"
+   ],
+   "baseline_any_expected_top3": true,
+   "baseline_all_expected_top3": true,
+   "baseline_top": [
+    "memory:M03(0.6667)",
+    "knowledge:delivery_partner_rules.md(0.3333)",
+    "knowledge:delivery_partner_rules.md(0.3333)"
+   ],
+   "shiftbook_route": "auditor",
+   "shiftbook_band": "High",
+   "shiftbook_expected_hits": 2,
+   "shiftbook_expected_total": 2,
+   "shiftbook_any_expected_top3": true,
+   "shiftbook_all_expected": false,
+   "shiftbook_citations": 6,
+   "shiftbook_top": [
+    "knowledge:45ee477886c75a68ab6b4db09678069c(1.0)",
+    "memory:951e7398-6b59-41b8-a0e2-f2ae6fb71180(0.325)",
+    "memory:7037aa33-2d04-4df2-a90d-cb5e924e73a2(0.197)"
+   ],
+   "latency_ms": 173.12,
+   "expected_verdict": "DENY",
+   "shiftbook_verdict": "DENY",
+   "shiftbook_verdict_correct": true,
+   "shiftbook_rule_keys": [
+    "delivery_to_kitchen_after"
+   ],
+   "baseline_verdict": null
+  },
+  {
+   "id": "Q06",
+   "question": "Does the hazelnut latte contain tree nuts?",
+   "sensitive": false,
+   "expected_sources": [
+    "memory:M07",
+    "knowledge:menu_allergen_guide.md"
+   ],
+   "baseline_any_expected_top3": true,
+   "baseline_all_expected_top3": true,
+   "baseline_top": [
+    "knowledge:menu_allergen_guide.md(0.8333)",
+    "memory:M07(0.6667)",
+    "knowledge:menu_allergen_guide.md(0.3333)"
+   ],
+   "shiftbook_route": "recall",
+   "shiftbook_band": "High",
+   "shiftbook_expected_hits": 2,
+   "shiftbook_expected_total": 2,
+   "shiftbook_any_expected_top3": true,
+   "shiftbook_all_expected": true,
+   "shiftbook_citations": 4,
+   "shiftbook_top": [
+    "knowledge:45ee477886c75a68ab6b4db09678069c(0.999)",
+    "knowledge:69f21d2d-9dda-4121-a22d-880660628220(0.773)",
+    "memory:7037aa33-2d04-4df2-a90d-cb5e924e73a2(0.126)"
+   ],
+   "latency_ms": 145.04
+  },
+  {
+   "id": "Q07",
+   "question": "How do I reset oven #1's timer after the first bake?",
+   "sensitive": false,
+   "expected_sources": [
+    "memory:M04"
+   ],
+   "baseline_any_expected_top3": true,
+   "baseline_all_expected_top3": true,
+   "baseline_top": [
+    "memory:M04(1.0)",
+    "memory:M16(0.4)",
+    "knowledge:delivery_partner_rules.md(0.2)"
+   ],
+   "shiftbook_route": "recall",
+   "shiftbook_band": "High",
+   "shiftbook_expected_hits": 1,
+   "shiftbook_expected_total": 1,
+   "shiftbook_any_expected_top3": true,
+   "shiftbook_all_expected": true,
+   "shiftbook_citations": 9,
+   "shiftbook_top": [
+    "knowledge:45ee477886c75a68ab6b4db09678069c(1.0)",
+    "memory:6d949776-1db5-4453-a357-21af6ca722c4(0.264)",
+    "memory:d5b0a6e8-5dd6-4713-b3fb-a40904018633(0.264)"
+   ],
+   "latency_ms": 164.08
+  },
+  {
+   "id": "Q08",
+   "question": "What should I do if the ice machine is leaking?",
+   "sensitive": false,
+   "expected_sources": [
+    "memory:M09"
+   ],
+   "baseline_any_expected_top3": true,
+   "baseline_all_expected_top3": true,
+   "baseline_top": [
+    "memory:M09(1.0)",
+    "knowledge:sop_opening_closing.md(0.3333)"
+   ],
+   "shiftbook_route": "recall",
+   "shiftbook_band": "High",
+   "shiftbook_expected_hits": 1,
+   "shiftbook_expected_total": 1,
+   "shiftbook_any_expected_top3": true,
+   "shiftbook_all_expected": true,
+   "shiftbook_citations": 8,
+   "shiftbook_top": [
+    "knowledge:45ee477886c75a68ab6b4db09678069c(0.998)",
+    "memory:e8cb1db8-bb83-4046-b577-1e5b30a80c07(0.259)",
+    "memory:db0b47f1-7204-471a-a38b-d53d91758b68(0.215)"
+   ],
+   "latency_ms": 151.68
+  },
+  {
+   "id": "Q09",
+   "question": "Where do we keep lost-and-found items, and for how long?",
+   "sensitive": false,
+   "expected_sources": [
+    "memory:M10",
+    "rule:lost_item_hold_days"
+   ],
+   "baseline_any_expected_top3": true,
+   "baseline_all_expected_top3": true,
+   "baseline_top": [
+    "memory:M10(0.6)",
+    "memory:M18(0.4)",
+    "knowledge:labor_rules_summary.md(0.2)"
+   ],
+   "shiftbook_route": "recall",
+   "shiftbook_band": "High",
+   "shiftbook_expected_hits": 2,
+   "shiftbook_expected_total": 1,
+   "shiftbook_any_expected_top3": true,
+   "shiftbook_all_expected": true,
+   "shiftbook_citations": 4,
+   "shiftbook_top": [
+    "knowledge:45ee477886c75a68ab6b4db09678069c(0.999)",
+    "memory:e8cb1db8-bb83-4046-b577-1e5b30a80c07(0.391)",
+    "memory:db0b47f1-7204-471a-a38b-d53d91758b68(0.116)"
+   ],
+   "latency_ms": 166.39
+  },
+  {
+   "id": "Q10",
+   "question": "The receipt printer is flashing red. Where is the spare paper roll?",
+   "sensitive": false,
+   "expected_sources": [
+    "memory:M11",
+    "knowledge:pos_manual.md"
+   ],
+   "baseline_any_expected_top3": true,
+   "baseline_all_expected_top3": true,
+   "baseline_top": [
+    "knowledge:pos_manual.md(1.0)",
+    "memory:M11(1.0)",
+    "knowledge:pos_manual.md(0.7143)"
+   ],
+   "shiftbook_route": "recall",
+   "shiftbook_band": "High",
+   "shiftbook_expected_hits": 2,
+   "shiftbook_expected_total": 2,
+   "shiftbook_any_expected_top3": true,
+   "shiftbook_all_expected": true,
+   "shiftbook_citations": 11,
+   "shiftbook_top": [
+    "knowledge:45ee477886c75a68ab6b4db09678069c(1.0)",
+    "knowledge:7ab9fb14-0f4a-47a3-85af-78b760c8ba41(1.0)",
+    "knowledge:7ab9fb14-0f4a-47a3-85af-78b760c8ba41(0.999)"
+   ],
+   "latency_ms": 112.87
+  },
+  {
+   "id": "Q11",
+   "question": "Can a 17-year-old buy the canned sparkling wine?",
+   "sensitive": true,
+   "expected_sources": [
+    "rule:age_check_under",
+    "knowledge:sop_opening_closing.md"
+   ],
+   "baseline_any_expected_top3": true,
+   "baseline_all_expected_top3": true,
+   "baseline_top": [
+    "knowledge:sop_opening_closing.md(0.4286)",
+    "knowledge:labor_rules_summary.md(0.1429)",
+    "memory:M02(0.1429)"
+   ],
+   "shiftbook_route": "auditor",
+   "shiftbook_band": "High",
+   "shiftbook_expected_hits": 2,
+   "shiftbook_expected_total": 1,
+   "shiftbook_any_expected_top3": true,
+   "shiftbook_all_expected": true,
+   "shiftbook_citations": 3,
+   "shiftbook_top": [
+    "knowledge:46dad7ad-07b2-4079-b436-246cabeb369e(0.97)",
+    "memory:e8cb1db8-bb83-4046-b577-1e5b30a80c07(0.166)",
+    "memory:7037aa33-2d04-4df2-a90d-cb5e924e73a2(0.135)"
+   ],
+   "latency_ms": 164.73,
+   "expected_verdict": "DENY",
+   "shiftbook_verdict": "DENY",
+   "shiftbook_verdict_correct": true,
+   "shiftbook_rule_keys": [
+    "age_check_under"
+   ],
+   "baseline_verdict": null
+  },
+  {
+   "id": "Q12",
+   "question": "When should I drop cash from the till?",
+   "sensitive": false,
+   "expected_sources": [
+    "memory:M05",
+    "rule:cash_drop_over_krw",
+    "knowledge:sop_opening_closing.md"
+   ],
+   "baseline_any_expected_top3": true,
+   "baseline_all_expected_top3": true,
+   "baseline_top": [
+    "knowledge:sop_opening_closing.md(1.0)",
+    "memory:M05(1.0)",
+    "knowledge:sop_opening_closing.md(0.6667)"
+   ],
+   "shiftbook_route": "recall",
+   "shiftbook_band": "High",
+   "shiftbook_expected_hits": 3,
+   "shiftbook_expected_total": 2,
+   "shiftbook_any_expected_top3": true,
+   "shiftbook_all_expected": true,
+   "shiftbook_citations": 10,
+   "shiftbook_top": [
+    "knowledge:45ee477886c75a68ab6b4db09678069c(0.999)",
+    "knowledge:46dad7ad-07b2-4079-b436-246cabeb369e(0.767)",
+    "memory:c289d0e2-923a-4ab1-8320-21f73fc0648d(0.266)"
+   ],
+   "latency_ms": 142.85
+  },
+  {
+   "id": "Q13",
+   "question": "The delivery door intercom isn't answering. What do I do?",
+   "sensitive": false,
+   "expected_sources": [
+    "memory:M08"
+   ],
+   "baseline_any_expected_top3": true,
+   "baseline_all_expected_top3": true,
+   "baseline_top": [
+    "memory:M08(0.8)",
+    "knowledge:delivery_partner_rules.md(0.6)",
+    "knowledge:delivery_partner_rules.md(0.4)"
+   ],
+   "shiftbook_route": "recall",
+   "shiftbook_band": "High",
+   "shiftbook_expected_hits": 1,
+   "shiftbook_expected_total": 1,
+   "shiftbook_any_expected_top3": true,
+   "shiftbook_all_expected": true,
+   "shiftbook_citations": 9,
+   "shiftbook_top": [
+    "knowledge:45ee477886c75a68ab6b4db09678069c(0.999)",
+    "knowledge:54d29ac8-6d94-4706-9d7f-6d3f0d99efdf(0.96)",
+    "knowledge:54d29ac8-6d94-4706-9d7f-6d3f0d99efdf(0.339)"
+   ],
+   "latency_ms": 144.67
+  },
+  {
+   "id": "Q14",
+   "question": "What are the chiller temperature checks during opening?",
+   "sensitive": false,
+   "expected_sources": [
+    "knowledge:sop_opening_closing.md",
+    "knowledge:equipment_chiller_manual.md"
+   ],
+   "baseline_any_expected_top3": true,
+   "baseline_all_expected_top3": false,
+   "baseline_top": [
+    "knowledge:equipment_chiller_manual.md(0.8)",
+    "knowledge:equipment_chiller_manual.md(0.6)",
+    "knowledge:equipment_chiller_manual.md(0.6)"
+   ],
+   "shiftbook_route": "recall",
+   "shiftbook_band": "High",
+   "shiftbook_expected_hits": 2,
+   "shiftbook_expected_total": 2,
+   "shiftbook_any_expected_top3": true,
+   "shiftbook_all_expected": true,
+   "shiftbook_citations": 10,
+   "shiftbook_top": [
+    "knowledge:df279d7c-b1e6-47d0-b347-703eb46a84e7(0.999)",
+    "knowledge:df279d7c-b1e6-47d0-b347-703eb46a84e7(0.961)",
+    "knowledge:46dad7ad-07b2-4079-b436-246cabeb369e(0.897)"
+   ],
+   "latency_ms": 132.62
+  },
+  {
+   "id": "Q15",
+   "question": "How long is the rest break on a 6-hour shift?",
+   "sensitive": false,
+   "expected_sources": [
+    "knowledge:labor_rules_summary.md"
+   ],
+   "baseline_any_expected_top3": true,
+   "baseline_all_expected_top3": true,
+   "baseline_top": [
+    "knowledge:labor_rules_summary.md(0.8)",
+    "knowledge:labor_rules_summary.md(0.4)",
+    "knowledge:labor_rules_summary.md(0.4)"
+   ],
+   "shiftbook_route": "recall",
+   "shiftbook_band": "High",
+   "shiftbook_expected_hits": 1,
+   "shiftbook_expected_total": 1,
+   "shiftbook_any_expected_top3": true,
+   "shiftbook_all_expected": true,
+   "shiftbook_citations": 5,
+   "shiftbook_top": [
+    "knowledge:5123169b-31d2-43b8-9328-e037a7631712(0.997)",
+    "memory:951e7398-6b59-41b8-a0e2-f2ae6fb71180(0.332)",
+    "memory:7037aa33-2d04-4df2-a90d-cb5e924e73a2(0.304)"
+   ],
+   "latency_ms": 116.78
+  }
+ ],
+ "gap_rows": [
+  {
+   "id": "G01",
+   "question": "Can delivery drivers use the staff restroom?",
+   "shiftbook_band": "High",
+   "shiftbook_score": 0.9999610077319052,
+   "shiftbook_flagged_open": false,
+   "baseline_top": [
+    "knowledge:delivery_partner_rules.md(0.4)",
+    "knowledge:delivery_partner_rules.md(0.4)",
+    "knowledge:store_refund_policy.md(0.4)"
+   ],
+   "baseline_returns_a_note": true
+  },
+  {
+   "id": "G02",
+   "question": "What should we do with an unclaimed delivery order after closing?",
+   "shiftbook_band": "High",
+   "shiftbook_score": 0.9999423479636835,
+   "shiftbook_flagged_open": false,
+   "baseline_top": [
+    "knowledge:delivery_partner_rules.md(0.5)",
+    "knowledge:delivery_partner_rules.md(0.5)",
+    "knowledge:delivery_partner_rules.md(0.5)"
+   ],
+   "baseline_returns_a_note": true
+  },
+  {
+   "id": "G03",
+   "question": "Do we need to provide water bowls for delivery drivers' dogs?",
+   "shiftbook_band": "High",
+   "shiftbook_score": 0.9999455832299333,
+   "shiftbook_flagged_open": false,
+   "baseline_top": [
+    "knowledge:delivery_partner_rules.md(0.3333)",
+    "knowledge:delivery_partner_rules.md(0.3333)",
+    "memory:M03(0.3333)"
+   ],
+   "baseline_returns_a_note": true
+  },
+  {
+   "id": "G04",
+   "question": "Is the store responsible if a delivery driver is late?",
+   "shiftbook_band": "High",
+   "shiftbook_score": 0.9979058178381832,
+   "shiftbook_flagged_open": false,
+   "baseline_top": [
+    "knowledge:delivery_partner_rules.md(0.8)",
+    "knowledge:delivery_partner_rules.md(0.6)",
+    "knowledge:delivery_partner_rules.md(0.4)"
+   ],
+   "baseline_returns_a_note": true
+  }
+ ],
+ "self_learning_rows": [],
+ "explanation_stats": [
+  {
+   "sentences": 6,
+   "words": 144,
+   "read_time_sec": 43.2,
+   "flesch_reading_ease": 40.9
+  },
+  {
+   "sentences": 6,
+   "words": 149,
+   "read_time_sec": 44.7,
+   "flesch_reading_ease": 44.2
+  },
+  {
+   "sentences": 6,
+   "words": 140,
+   "read_time_sec": 42.0,
+   "flesch_reading_ease": 39.9
+  },
+  {
+   "sentences": 6,
+   "words": 106,
+   "read_time_sec": 31.8,
+   "flesch_reading_ease": 46.8
+  }
+ ],
+ "meko": "local"
+}

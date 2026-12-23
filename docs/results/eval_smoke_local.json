@@ -1,0 +1,385 @@
+{
+ "questions": 15,
+ "any_expected_source_hit": 15,
+ "all_expected_sources_hit": 14,
+ "bands": {
+  "High": 15
+ },
+ "rows": [
+  {
+   "id": "Q01",
+   "question": "The walk-in chiller is beeping three times. What should I do?",
+   "band": "High",
+   "score": 0.9881250949549619,
+   "top": [
+    [
+     "knowledge",
+     "Learning — promoted memory",
+     0.988
+    ],
+    [
+     "knowledge",
+     "equipment_chiller_manual",
+     0.592
+    ],
+    [
+     "knowledge",
+     "equipment_chiller_manual",
+     0.438
+    ]
+   ],
+   "expected_hits": 3,
+   "expected_total": 2
+  },
+  {
+   "id": "Q02",
+   "question": "The card reader at the counter just froze. How do I fix it?",
+   "band": "High",
+   "score": 0.9456368869534222,
+   "top": [
+    [
+     "knowledge",
+     "Learning — promoted memory",
+     0.946
+    ],
+    [
+     "memory",
+     "Memory",
+     0.283
+    ],
+    [
+     "memory",
+     "Memory",
+     0.251
+    ]
+   ],
+   "expected_hits": 1,
+   "expected_total": 2
+  },
+  {
+   "id": "Q03",
+   "question": "A customer wants a refund for an opened cake box. Can I approve it?",
+   "band": "High",
+   "score": 0.8874742545240362,
+   "top": [
+    [
+     "knowledge",
+     "store_refund_policy",
+     0.887
+    ],
+    [
+     "knowledge",
+     "Learning — promoted memory",
+     0.845
+    ],
+    [
+     "knowledge",
+     "store_refund_policy",
+     0.807
+    ]
+   ],
+   "expected_hits": 3,
+   "expected_total": 2
+  },
+  {
+   "id": "Q04",
+   "question": "A customer asks for a refund of 45,000 won with a receipt. Can I process it?",
+   "band": "High",
+   "score": 0.8141138970793045,
+   "top": [
+    [
+     "knowledge",
+     "store_refund_policy",
+     0.814
+    ],
+    [
+     "knowledge",
+     "store_refund_policy",
+     0.665
+    ],
+    [
+     "knowledge",
+     "Learning — promoted memory",
+     0.56
+    ]
+   ],
+   "expected_hits": 4,
+   "expected_total": 2
+  },
+  {
+   "id": "Q05",
+   "question": "Are delivery drivers allowed in the kitchen after 10 pm?",
+   "band": "High",
+   "score": 0.999865595106951,
+   "top": [
+    [
+     "knowledge",
+     "Learning — promoted memory",
+     1.0
+    ],
+    [
+     "memory",
+     "Memory",
+     0.325
+    ],
+    [
+     "memory",
+     "Memory",
+     0.197
+    ]
+   ],
+   "expected_hits": 2,
+   "expected_total": 2
+  },
+  {
+   "id": "Q06",
+   "question": "Does the hazelnut latte contain tree nuts?",
+   "band": "High",
+   "score": 0.9992983620635786,
+   "top": [
+    [
+     "knowledge",
+     "Learning — promoted memory",
+     0.999
+    ],
+    [
+     "knowledge",
+     "menu_allergen_guide",
+     0.773
+    ],
+    [
+     "memory",
+     "Memory",
+     0.126
+    ]
+   ],
+   "expected_hits": 2,
+   "expected_total": 2
+  },
+  {
+   "id": "Q07",
+   "question": "How do I reset oven #1's timer after the first bake?",
+   "band": "High",
+   "score": 0.9996365138957525,
+   "top": [
+    [
+     "knowledge",
+     "Learning — promoted memory",
+     1.0
+    ],
+    [
+     "memory",
+     "Memory",
+     0.264
+    ],
+    [
+     "memory",
+     "Memory",
+     0.264
+    ]
+   ],
+   "expected_hits": 1,
+   "expected_total": 1
+  },
+  {
+   "id": "Q08",
+   "question": "What should I do if the ice machine is leaking?",
+   "band": "High",
+   "score": 0.9980636398420746,
+   "top": [
+    [
+     "knowledge",
+     "Learning — promoted memory",
+     0.998
+    ],
+    [
+     "memory",
+     "Memory",
+     0.259
+    ],
+    [
+     "memory",
+     "Memory",
+     0.215
+    ]
+   ],
+   "expected_hits": 1,
+   "expected_total": 1
+  },
+  {
+   "id": "Q09",
+   "question": "Where do we keep lost-and-found items, and for how long?",
+   "band": "High",
+   "score": 0.9988950424625613,
+   "top": [
+    [
+     "knowledge",
+     "Learning — promoted memory",
+     0.999
+    ],
+    [
+     "memory",
+     "Memory",
+     0.391
+    ],
+    [
+     "memory",
+     "Memory",
+     0.116
+    ]
+   ],
+   "expected_hits": 2,
+   "expected_total": 1
+  },
+  {
+   "id": "Q10",
+   "question": "The receipt printer is flashing red. Where is the spare paper roll?",
+   "band": "High",
+   "score": 0.9999012967778549,
+   "top": [
+    [
+     "knowledge",
+     "Learning — promoted memory",
+     1.0
+    ],
+    [
+     "knowledge",
+     "pos_manual",
+     1.0
+    ],
+    [
+     "knowledge",
+     "pos_manual",
+     0.999
+    ]
+   ],
+   "expected_hits": 2,
+   "expected_total": 2
+  },
+  {
+   "id": "Q11",
+   "question": "Can a 17-year-old buy the canned sparkling wine?",
+   "band": "High",
+   "score": 0.9702954525485751,
+   "top": [
+    [
+     "knowledge",
+     "sop_opening_closing",
+     0.97
+    ],
+    [
+     "memory",
+     "Memory",
+     0.166
+    ],
+    [
+     "memory",
+     "Memory",
+     0.135
+    ]
+   ],
+   "expected_hits": 2,
+   "expected_total": 1
+  },
+  {
+   "id": "Q12",
+   "question": "When should I drop cash from the till?",
+   "band": "High",
+   "score": 0.999470439765137,
+   "top": [
+    [
+     "knowledge",
+     "Learning — promoted memory",
+     0.999
+    ],
+    [
+     "knowledge",
+     "sop_opening_closing",
+     0.767
+    ],
+    [
+     "memory",
+     "Memory",
+     0.266
+    ]
+   ],
+   "expected_hits": 3,
+   "expected_total": 2
+  },
+  {
+   "id": "Q13",
+   "question": "The delivery door intercom isn't answering. What do I do?",
+   "band": "High",
+   "score": 0.9991768653336017,
+   "top": [
+    [
+     "knowledge",
+     "Learning — promoted memory",
+     0.999
+    ],
+    [
+     "knowledge",
+     "delivery_partner_rules",
+     0.96
+    ],
+    [
+     "knowledge",
+     "delivery_partner_rules",
+     0.339
+    ]
+   ],
+   "expected_hits": 1,
+   "expected_total": 1
+  },
+  {
+   "id": "Q14",
+   "question": "What are the chiller temperature checks during opening?",
+   "band": "High",
+   "score": 0.9985967495101415,
+   "top": [
+    [
+     "knowledge",
+     "equipment_chiller_manual",
+     0.999
+    ],
+    [
+     "knowledge",
+     "equipment_chiller_manual",
+     0.961
+    ],
+    [
+     "knowledge",
+     "sop_opening_closing",
+     0.897
+    ]
+   ],
+   "expected_hits": 2,
+   "expected_total": 2
+  },
+  {
+   "id": "Q15",
+   "question": "How long is the rest break on a 6-hour shift?",
+   "band": "High",
+   "score": 0.996634160173513,
+   "top": [
+    [
+     "knowledge",
+     "labor_rules_summary",
+     0.997
+    ],
+    [
+     "memory",
+     "Memory",
+     0.332
+    ],
+    [
+     "memory",
+     "Memory",
+     0.304
+    ]
+   ],
+   "expected_hits": 1,
+   "expected_total": 1
+  }
+ ]
+}
