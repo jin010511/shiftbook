@@ -10,7 +10,7 @@ import base64
 from datetime import date
 from typing import Any, Optional
 
-from ..meko_results import citations_to_dicts, normalize_context_search
+from ..meko_results import Citation, citations_to_dicts, normalize_context_search
 
 _KIND_ORDER = {"open": 0, "close": 1}
 _DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
@@ -48,7 +48,14 @@ class HandoverAgent:
         gap_questions: Optional[list[str]] = None,
         agent_id: Optional[str] = None,
         limit: int = 6,
+        extra_lessons: Optional[list[Any]] = None,
     ) -> dict[str, Any]:
+        """Build the brief from open tasks/incidents + Meko context.
+
+        ``extra_lessons`` lets the caller prepend lessons recorded in this
+        shift's debrief (a memory that was just added and may not rank in the
+        context_search query built from the open items).
+        """
         shift = self.store.shift(shift_id)
         if shift is None:
             raise ValueError(f"unknown shift_id: {shift_id}")
@@ -66,7 +73,15 @@ class HandoverAgent:
             query[:400], agent_id=agent_id, conversation_id=conversation_id, limit=limit
         )
         norm = normalize_context_search(raw)
-        lessons = norm["citations"][:3]
+        lessons: list[Citation] = list(norm["citations"][:3])
+        if extra_lessons:
+            seen = {c.text.strip() for c in lessons}
+            for item in extra_lessons:
+                c = item if isinstance(item, Citation) else Citation(**item)
+                if c.text.strip() and c.text.strip() not in seen:
+                    lessons.insert(0, c)
+                    seen.add(c.text.strip())
+            lessons = lessons[:4]
 
         brief = self.render_brief(
             shift=shift,
@@ -143,7 +158,8 @@ class HandoverAgent:
                 if hasattr(c, "to_dict"):
                     c = c.to_dict()
                 src = f"{c.get('source')} · {c.get('title') or c.get('ref')}"
-                lines.append(f"- {c.get('text')}  _(source: {src}, confidence {c.get('score')})_")
+                conf = f", confidence {c.get('score')}" if c.get('score') is not None else ""
+                lines.append(f"- {c.get('text')}  _(source: {src}{conf})_")
         else:
             lines.append("- No new lessons recorded.")
         lines += ["", "## 3. What we still don't know (Gap Radar)", ""]

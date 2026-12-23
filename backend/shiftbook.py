@@ -13,6 +13,7 @@ from typing import Any, Optional
 
 from .agents import AuditorAgent, GapkeeperAgent, HandoverAgent, RecallAgent, ScribeAgent
 from .agents.recall import is_sensitive_question
+from .agents.scribe import DEBRIEF_QUESTIONS
 
 
 class Shiftbook:
@@ -67,5 +68,23 @@ class Shiftbook:
     ) -> dict[str, Any]:
         conv = conversation_id or self.scribe.start_shift_log(shift_id)
         debrief = self.scribe.record_debrief(conv, shift_id, employee_id, debrief_answers)
-        brief = self.handover.build_brief(shift_id, conv, gap_questions=gap_questions)
+        # The "anything new you learned" answer is a fresh memory; make sure the
+        # brief it feeds lists it even when context_search does not rank it.
+        extra_lessons: list[dict[str, Any]] = []
+        lesson = (debrief.get("answers") or {}).get(DEBRIEF_QUESTIONS[1], "") if debrief.get("memory_id") else ""
+        if lesson:
+            shift = self.store.shift(shift_id) or {}
+            extra_lessons.append({
+                "source": "memory",
+                "ref": debrief["memory_id"],
+                "title": "New lesson from this shift's debrief",
+                "text": lesson,
+                "score": None,
+                "date": shift.get("work_date"),
+                "author": employee_id,
+                "status": "candidate",
+            })
+        brief = self.handover.build_brief(
+            shift_id, conv, gap_questions=gap_questions, extra_lessons=extra_lessons
+        )
         return {"conversation_id": conv, "debrief": debrief, "handover": brief}

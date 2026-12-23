@@ -5,6 +5,18 @@
 
 Shiftbook is a multi-agent memory layer for café / convenience-store shift teams. One store is one Meko datapack; a night shift's hard-won lesson is already known to the morning shift's agent, with a source and a decision trace for every answer.
 
+**Status (P1–P3 done):** deterministic agents + synthetic seed (P1), **FastAPI REST API + English responsive web UI** (P2–P3), **92 automated tests**. The web app runs offline on an in-memory Meko double with one command — no account, key or quota needed.
+
+![Shift Board — desktop](docs/screenshots/01-shift-board-1440.png)
+
+| Ask (Recall) | Decision & Explain |
+|---|---|
+| ![Ask (Recall)](docs/screenshots/02-ask-recall-1440.png) | ![Decision & Explain](docs/screenshots/03-decision-explain-1440.png) |
+| **Manager approval → Learning** | **Gap Radar (Low → High)** |
+| ![Approved decision](docs/screenshots/04-decision-approved-1440.png) | ![Gap Radar](docs/screenshots/06-gap-radar-after-1440.png) |
+
+Mobile (390 px): [Shift Board](docs/screenshots/08-shift-board-390.png) · [Decision](docs/screenshots/09-decision-explain-390.png) · [Gap Radar](docs/screenshots/10-gap-radar-390.png). More: [Audit & Learnings](docs/screenshots/07-audit-learnings-1440.png) · [Gap Radar before](docs/screenshots/05-gap-radar-before-1440.png).
+
 - **Scribe** records shift notes and the 4-question debrief into Meko conversations + memories.
 - **Recall** answers everyday questions with citations (memory / knowledge / conversation), a confidence band and what is missing.
 - **Auditor** decides sensitive questions (refunds, delivery access, age checks) with Postgres `store_rules` + Meko evidence, emits a Decision Card and a 2-minute explanation, and stores the card as a Meko artifact.
@@ -15,16 +27,87 @@ The reasoning engines are **deterministic** (rule engine + search evidence): no 
 
 ---
 
-## Quickstart (offline, no network, no quota)
+## Quickstart — run the web app offline (recommended)
+
+```bash
+cd app
+python3 -m pip install -r requirements.txt     # fastapi · uvicorn · pytest (+ optional psycopg)
+python3 -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
+# open http://127.0.0.1:8000
+```
+
+With no Meko credentials configured the API starts in **FakeMeko** mode: an in-memory Meko double seeded with the 20 synthetic memories and 7 KB documents, with a prewarmed gap probe and today's handoff briefs so every tab is populated on first load. The header shows `Meko: demo (FakeMeko)` and `SYNTHETIC DEMO DATA`.
+
+CLI without a browser:
 
 ```bash
 cd app
 python3 -m backend.cli status                 # synthetic store summary
-python3 -m backend.cli demo --meko fake       # 4 demo scenes against an in-memory Meko double
-python3 -m pytest                             # 74 unit tests
+python3 -m backend.cli demo --meko fake       # 4 demo scenes against the in-memory Meko double
+python3 -m pytest                             # 92 tests (74 core + 18 API)
 ```
 
 `--meko fake` uses `backend/meko_fake.py` — a deterministic double that mirrors Meko's call surface (conversations, memory, memory_promote, context_search buckets, artifacts, token usage).
+
+### Meko mode for the API (`SHIFTBOOK_MEKO`)
+
+| Value | Behaviour |
+|---|---|
+| `fake` | Always use FakeMeko (offline, no quota). |
+| `auto` (default) | Use local/cloud Meko when `MEKO_MODE` + token + `MEKO_DATAPACK_ID` are set; otherwise fall back to FakeMeko. |
+| `local` / `cloud` | Explicit Meko client (`MEKO_MCP_URL`, `MEKO_API_KEY` / `MEKO_LOCAL_TOKEN`, `MEKO_DATAPACK_ID`). If the endpoint is unreachable the API falls back to FakeMeko and says so in `/api/health`. |
+
+```bash
+SHIFTBOOK_MEKO=local MEKO_MODE=local MEKO_LOCAL_TOKEN=... MEKO_DATAPACK_ID=<uuid> \
+  python3 -m uvicorn backend.api:app --port 8000
+```
+
+---
+
+## Web UI (plain HTML/CSS/JS — no build step)
+
+`frontend/` is three static files (`index.html`, `styles.css`, `app.js`) served by FastAPI at `/` and `/static/*`. Tone: warm café operations (cream background, espresso text, sage / amber / terracotta status badges) instead of generic gradient dashboards. `SYNTHETIC DEMO DATA` is pinned in the header.
+
+| Tab | What it shows | API it calls |
+|---|---|---|
+| **Shift Board** | Today's OPEN/CLOSE shifts, checklist with undone items highlighted, incidents, inherited/outgoing **Handoff Brief**, 4-question debrief form, **Acknowledge** (next shift), date picker over the 21 synthetic days | `GET /api/shifts`, `GET /api/shifts/{id}`, `POST /api/handover`, `POST /api/handover/acknowledge` |
+| **Ask (Recall)** | Example questions → answer with confidence band, bucket counts, citation cards (Memory / Knowledge / Learning / Conversation, date · author · status · score) and "what is missing". Sensitive questions are routed to the Auditor and offer to open the full Decision Card. | `POST /api/ask` |
+| **Decision & Explain** | Six scenarios or a custom question → **ALLOW / MANAGER_APPROVAL / DENY** card with rules table (`store_rules` key = value), reasons, what would change the answer, next steps, Meko evidence, 6-sentence explanation, trace timeline (agent · tool · result · ms, `trace_ref`, artifact hash). Manager can **Approve & promote to Learnings** (`memory_add` + `memory_promote`) or **Re-run** (trace & resume). | `POST /api/decide`, `POST /api/decide/{id}/approve`, `POST /api/decide/{id}/rerun`, `GET /api/decisions/{id}` |
+| **Gap Radar** | Four probe questions with before band/score; Low-band questions are open gaps. Manager adds a one-line answer → `memory_add` + `memory_promote` → probe re-run shows **Low → High** (e.g. 0.36 → 0.90) and the open gap badge decrements. | `GET /api/gaps`, `POST /api/gaps/resolve`, `POST /api/gaps/probe` |
+| **Audit & Learnings** | Promoted Learnings vs private/candidate memories, and the audit log of decisions (verdict, rule keys, trace ref, manager note), learnings, handoff briefs + acknowledgements and gap answers — filterable by role (**All / Manager / Staff / New Hire**). "Open card →" reopens any decision. | `GET /api/audit?role=`, `GET /api/memories` |
+
+**View as** (header) switches between Manager (Ji-woo Han), Staff (Do-yun Kang) and New Hire (Hana Seo): it sets the "Asked by" person and whether approval / gap-answer controls are enabled (the API still enforces that only the manager may promote). Layout was verified at **1440 px** and **390 px** with zero horizontal overflow and zero console errors.
+
+---
+
+## API reference
+
+OpenAPI docs: `http://127.0.0.1:8000/docs`.
+
+| Method & path | Purpose |
+|---|---|
+| `GET /api/health` | Meko mode, datapack status (docs, memories promoted/private, self-learning mode), store summary, gap counts, demo date |
+| `GET /api/employees` | 9 employees with sharing role key (`manager` / `staff` / `new_hire`) |
+| `GET /api/shifts?work_date=YYYY-MM-DD` | 42 shifts with progress, undone count, incidents, handover status |
+| `GET /api/shifts/{shift_id}` | Shift detail: checklist tasks, incidents, open incidents, next shift, inherited brief, outgoing handoff record |
+| `POST /api/ask` | `{question, employee_id}` → Recall answer card (citations, band, missing, buckets) or Auditor decision card + explanation when the question is sensitive |
+| `POST /api/decide` | `{question, employee_id}` → Auditor Decision Card (verdict, rule keys + rules table, reasons, what would change, next steps, evidence, trace, trace_ref, artifact hash) + 6-sentence explanation |
+| `GET /api/decisions` / `GET /api/decisions/{id}` | Decision list / one card (runtime cards keep their trace; seed decisions D01–D10 are read-only views) |
+| `POST /api/decide/{id}/approve` | `{manager_id, note}` → `memory_add` + `memory_promote`; 403 for non-managers, 409 if already approved |
+| `POST /api/decide/{id}/rerun` | `{employee_id}` → re-run the same question with a fresh trace (trace & resume) |
+| `GET /api/handover` / `GET /api/handover/{shift_id}` | Stored Handoff Brief record(s) + acknowledgement state |
+| `POST /api/handover` | `{shift_id, employee_id?, debrief?, gap_questions?}` → Handover writes the brief (artifact) and optionally records the 4-question debrief + candidate memory |
+| `POST /api/handover/acknowledge` | `{shift_id, employee_id}` → next shift acknowledges the brief |
+| `GET /api/gaps` | Gapkeeper probes: before band/score/top hit, status (`open` / `covered` / `resolved`), manager answer, after band/score |
+| `POST /api/gaps/resolve` | `{gap_id or question, answer, manager_id}` → manager answer as promoted Learning + re-run before/after scores (403 for non-managers) |
+| `POST /api/gaps/probe` | Re-scan all probe questions |
+| `GET /api/memories?status=promoted\|private` | Memory list (seed 20 + runtime) with claim type, author, role, dates, status |
+| `GET /api/rules` / `GET /api/incidents?status=` | 12 `store_rules` / 30 incidents |
+| `GET /api/audit?role=all\|manager\|staff\|new_hire` | Audit log events + learnings + private memories + decisions + stats, filtered by employee role |
+
+The API is synchronous and guarded by a per-app lock for mutations; state lives in the process (a demo server), so one `--port 8000` server keeps approvals, gap answers and briefs for the session.
+
+---
 
 ## Quickstart with the open-source local Meko (recommended for development)
 
@@ -56,25 +139,29 @@ python3 -m backend.seed_meko --meko local --full
 # 4) run the demo scenes and the 15-question context_search smoke
 python3 -m backend.cli demo --meko local
 python3 -m backend.eval_smoke --meko local
+
+# 5) or serve the API + web UI against local Meko
+SHIFTBOOK_MEKO=local python3 -m uvicorn backend.api:app --port 8000
 ```
 
 Notes:
 - Local Meko **requires a `conversation_id` on MCP calls** (trace attribution). The client wrapper opens one conversation per agent/shift (`open_conversation`).
-- Local Meko's default build does **not** register the four `selflearning_*` tools (Cloud does). `GapkeeperAgent.status()` returns `available: false` there and the deterministic `probe()` fallback is used instead.
-- Neither local nor Cloud exposes `amp_*` tools at this time (see `evidence/meko-setup-notes.md`).
+- Local Meko's default build does **not** register the four `selflearning_*` tools (Cloud does). `GapkeeperAgent.status()` returns `available: false` there and the deterministic `probe()` fallback is used instead — the API reports this as `self-learning: probe-fallback`.
+- Neither local nor Cloud exposes `amp_*` tools at this time.
 
 ## Meko Cloud status (2026-12-23)
 
 - Account: Naver account (Free tier) — created and email-verified.
 - API key: vault named secret **`MEKO_API_KEY`** (never written to this repo or `.env`).
 - Free limits measured on the portal Usage page: Datapacks 0/10 · Conversation turns 0/1,000 · Workbench tokens 0/10M · KB storage 0 B/100 MB (max file 5 MB) · Memory searches 0/1,000 · KB searches 0/1,000 · Memory adds 0/10,000. Context searches (1,000) and searchable conversation turns (2,000) are not shown on the Usage page. All are **one-time allowances and do not reset**.
-- **Blocker (upstream):** Meko Cloud `POST /datapacks` returns HTTP 500 `INTERNAL_ERROR` ("Could not create the datapack") and the default datapack never finishes provisioning. This is a known open issue affecting multiple ContextCon teams: `yugabyte/meko#589`. Tracked in `../evidence/meko-setup-notes.md`; retry later.
+- **Blocker (upstream):** Meko Cloud `POST /datapacks` returns HTTP 500 `INTERNAL_ERROR` ("Could not create the datapack") and the default datapack never finishes provisioning. This is a known open issue affecting multiple ContextCon teams: [yugabyte/meko#589](https://github.com/yugabyte/meko/issues/589); retry later.
 
 ## Environment variables
 
 | Variable | What |
 |---|---|
-| `MEKO_MODE` | `cloud` or `local` (default `cloud`) |
+| `SHIFTBOOK_MEKO` | API Meko mode: `fake` · `auto` (default) · `local` · `cloud` |
+| `MEKO_MODE` | Meko target for `auto`/CLI: `cloud` or `local` (default `cloud` in the CLI, `local` for auto) |
 | `MEKO_MCP_URL` | MCP endpoint override (default `https://mcp.mekodata.ai/mcp` or `http://127.0.0.1:7777/mcp`) |
 | `MEKO_DATAPACK_ID` | Datapack id used as the default `datapack_id` on every tool call |
 | `MEKO_API_KEY` | Cloud API token — **vault named secret** (not `.env`) |
@@ -98,6 +185,7 @@ app/
 ├── kb/                      7 synthetic knowledge documents (SOP, chiller manual, POS, allergen, refund, delivery, labor)
 ├── memories/                20 seed memories (12 promoted candidates, 8 private) — memories.json / memories.md
 ├── backend/
+│   ├── api.py               FastAPI app: REST API + static web UI (fake / local / cloud auto-fallback)
 │   ├── meko_mcp.py          minimal MCP Streamable-HTTP client (Cloud + local), conversation helpers, envelope decoding
 │   ├── meko_results.py      normalizes context_search payloads (Cloud + local) into citation cards and bands
 │   ├── meko_fake.py         deterministic in-memory Meko double for tests/offline demo
@@ -108,7 +196,9 @@ app/
 │   ├── cli.py               `python -m backend.cli demo|ask|status`
 │   ├── seed_meko.py         seed KB docs (3-step upload), memories (+promote), handoff artifacts
 │   ├── eval_smoke.py        15-question context_search smoke test
-│   └── tests/               74 tests (policy, agents, MCP protocol stub, data integrity, store)
+│   └── tests/               92 tests (policy, agents, MCP protocol stub, data integrity, store, FastAPI API)
+├── frontend/                web UI — index.html · styles.css · app.js (vanilla JS, no build step)
+├── docs/screenshots/        anonymised demo screenshots (SYNTHETIC DEMO DATA) embedded in this README
 ├── conftest.py · pytest.ini
 ├── requirements.txt
 └── .env.example · .gitignore
@@ -119,6 +209,7 @@ app/
 - **Mirae Café** — 21 days (2026-06-01 .. 2026-06-21), 9 employees (manager Ji-woo Han + 8 staff; new hire Hana Seo starts 2026-06-19), 42 shifts (open 07:00–14:00 · close 14:00–22:00), 273 checklist tasks (6 open / 7 close per shift), 30 incidents across **12 recurring categories**, 12 equipment rows, 12 store rules, 10 past decisions, 15 evaluation questions, 4 gap questions, 20 seed memories (12 promoted candidates).
 - Every KB document and the dataset carry a `SYNTHETIC` notice.
 - The delivery partner rules document **deliberately omits** the after-22:00 kitchen rule: that is the Gap Radar scenario, while the manager ruling lives in memory (M03).
+- Gap probe on the demo double: 2 open gaps (G01 staff restroom, G03 water bowls for drivers' dogs) and 2 questions that already have weak (Mid) context.
 
 ## Agents and Meko tools
 
@@ -127,7 +218,7 @@ app/
 | Scribe | `conversation_create`, `conversation_add_message`, `memory_add` | shift id / metadata in conversation and memory metadata |
 | Recall | `context_search` (memory + knowledge_base + conversation buckets) | answers only with citations; Low band → says "I don't have context for that yet" |
 | Auditor | `context_search`, `conversation_add_message` (reasoning + plan), `track_token_usage` (Cloud), `artifact_put` | policy engine reads Postgres `store_rules` + `decisions`; Manager approve → `memory_add` + `memory_promote` |
-| Handover | `context_search`, `artifact_put` | reads undone tasks + open incidents from Postgres; brief filename `handoff-brief-<date>-<kind>.md` |
+| Handover | `context_search`, `artifact_put` | reads undone tasks + open incidents from Postgres; brief filename `handoff-brief-<date>-<kind>.md`; a debrief lesson from the same shift is always listed in section 2 |
 | Gapkeeper | `selflearning_status` → `selflearning_shortfalls` → `selflearning_verify` (Cloud); local `probe` fallback | manager answer → `memory_add` + `memory_promote` |
 
 ## Decisions follow two layers of facts
@@ -142,14 +233,17 @@ The Auditor always checks Postgres rules first, then pulls Meko context as evide
 ```bash
 cd app
 python3 -m pytest
-# 74 passed
+# 92 passed
 ```
 
-Coverage: policy parse/verdicts (every historical decision is re-derived by the engine), sensitivity routing, Recall citations, Auditor card + trace + artifact + promote, Scribe debrief, Handover brief, Gapkeeper probe/answer, Meko MCP protocol stub (SSE initialize, session header, double-wrapped `{"result": "..."}` payloads), data integrity, store CRUD.
+Coverage: policy parse/verdicts (every historical decision is re-derived by the engine), sensitivity routing, Recall citations, Auditor card + trace + artifact + promote, Scribe debrief, Handover brief, Gapkeeper probe/answer, Meko MCP protocol stub (SSE initialize, session header, double-wrapped `{"result": "..."}` payloads), data integrity, store CRUD, and **18 API tests** (`backend/tests/test_api.py`): health/mode fallback, shifts + detail, ask routing (Recall + all verdicts), decide/trace/persist, manager approve (+403/409), re-run, handover + debrief + acknowledge, gap probe/resolve before→after, memories, audit role filters, validation errors and static UI serving.
 
-## Known limitations (P1)
+The web UI was additionally walked through end-to-end with Playwright against `uvicorn` at **1440 px** and **390 px**: 48 checks passed (all four tabs, ask → auditor → approve → Learnings, risk card DENY + re-run, gap Low → High 0.36 → 0.90, role filter, audit → open card), 0 console errors, 0 page errors, 0 failed requests, 0 horizontal overflow.
 
-- **Meko Cloud datapack provisioning is blocked upstream** (`yugabyte/meko#589`): everything was verified against the open-source local Meko server instead.
+## Known limitations and what is next
+
+- **Meko Cloud datapack provisioning is blocked upstream** ([yugabyte/meko#589](https://github.com/yugabyte/meko/issues/589)): everything was verified against the open-source local Meko server and the in-memory demo double instead.
 - `PostgresStore` is written against the Postgres schema but was not executed here (no Postgres server in this environment); `JsonStore` carries the same data and is what the tests exercise. AMP tools are absent from Meko Cloud's MCP tool list (also reported in #589).
 - No LLM required: answers are deterministic templates from retrieved citations and rule text. An LLM adapter can be added later for phrasing only.
-- UI (P2–P3), measurement (P4), video/presentation (P5) and submission (P6) are next.
+- API session state (approvals, gap answers, runtime decisions/briefs) is in-process and resets when the server restarts.
+- **Next:** P4 measurement (baseline vs Shiftbook on the 15 questions, self-learning before/after numbers), P5 English demo video (≤5:00) + presentation deck, P6 HackerEarth submission (due 2027-01-18 16:59 KST).

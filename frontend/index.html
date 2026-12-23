@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shiftbook — Every shift inherits everything the last one learned</title>
+<meta name="description" content="Shiftbook — a multi-agent shift-handover memory for Mirae Café. SYNTHETIC DEMO DATA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233e2f23'/%3E%3Cpath d='M8 12h13v7a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5v-7zm13 1h2.5a2.5 2.5 0 0 1 0 5H21' fill='none' stroke='%23f5efe4' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M12 8.5v-2M16 8.5v-2M20 8.5v-2' stroke='%23f5efe4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#3e2f23"/>
+          <path d="M8 12h13v7a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5v-7zm13 1h2.5a2.5 2.5 0 0 1 0 5H21" fill="none" stroke="#f5efe4" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 8.5v-2M16 8.5v-2M20 8.5v-2" stroke="#f5efe4" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Shiftbook</span>
+        <span class="brand-tag">Every shift inherits everything the last one learned.</span>
+      </span>
+    </div>
+    <div class="topbar-meta">
+      <span class="badge badge-synthetic" title="All store data, people, incidents and rules are fictional.">SYNTHETIC DEMO DATA</span>
+      <span class="pill" id="meko-pill" title="Meko connection mode">Meko: …</span>
+      <span class="pill pill-quiet" id="datapack-pill" title="Datapack">shiftbook-mirae</span>
+      <label class="view-as" for="role-select">
+        <span class="view-as-label">View as</span>
+        <select id="role-select" aria-label="View as role">
+          <option value="manager">Manager · Ji-woo Han</option>
+          <option value="staff">Staff · Do-yun Kang</option>
+          <option value="new_hire">New Hire · Hana Seo</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Shiftbook sections">
+  <div class="tabs-inner" role="tablist">
+    <button class="tab is-active" id="tab-btn-board" data-tab="board" role="tab" aria-selected="true" aria-controls="panel-board">Shift Board</button>
+    <button class="tab" id="tab-btn-ask" data-tab="ask" role="tab" aria-selected="false" aria-controls="panel-ask">Ask <span class="tab-sub">(Recall)</span></button>
+    <button class="tab" id="tab-btn-decision" data-tab="decision" role="tab" aria-selected="false" aria-controls="panel-decision">Decision &amp; Explain</button>
+    <button class="tab" id="tab-btn-gaps" data-tab="gaps" role="tab" aria-selected="false" aria-controls="panel-gaps">Gap Radar <span class="tab-count" id="gap-badge" hidden>0</span></button>
+    <button class="tab" id="tab-btn-audit" data-tab="audit" role="tab" aria-selected="false" aria-controls="panel-audit">Audit &amp; Learnings</button>
+  </div>
+</nav>
+
+<main id="main" class="main">
+
+  <!-- ===================== SHIFT BOARD ===================== -->
+  <section class="panel is-active" id="panel-board" role="tabpanel" aria-labelledby="tab-btn-board">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Today at Mirae Café · Store #1</p>
+        <h1>Shift Board</h1>
+        <p class="lede">Today's shifts, what is still undone, and the handoff brief the next shift inherits — with the sources behind every line.</p>
+      </div>
+      <div class="field field-inline">
+        <label for="board-date">Work date</label>
+        <select id="board-date"></select>
+      </div>
+    </div>
+    <p class="role-note" id="board-role-note" hidden></p>
+    <div class="stat-row" id="board-stats"></div>
+    <div class="two-col" id="board-shifts">
+      <div class="card"><div class="empty">Loading shifts…</div></div>
+    </div>
+    <div class="card handover-card" id="board-handover">
+      <div class="empty">Loading today's handoff brief…</div>
+    </div>
+  </section>
+
+  <!-- ===================== ASK (RECALL) ===================== -->
+  <section class="panel" id="panel-ask" role="tabpanel" aria-labelledby="tab-btn-ask">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Recall agent · Meko context_search</p>
+        <h1>Ask</h1>
+        <p class="lede">Everyday questions answered from the store's memory, knowledge base and past conversations. No answer without a source.</p>
+      </div>
+    </div>
+    <div class="chip-row" id="ask-examples" aria-label="Example questions"></div>
+    <form class="card ask-form" id="ask-form">
+      <div class="form-row">
+        <div class="field grow">
+          <label for="ask-question">Your question</label>
+          <input id="ask-question" name="question" type="text" autocomplete="off" required maxlength="2000"
+                 placeholder="e.g. The walk-in chiller is beeping three times. What should I do?">
+        </div>
+        <div class="field">
+          <label for="ask-employee">Asked by</label>
+          <select id="ask-employee"></select>
+        </div>
+        <div class="field field-btn">
+          <button class="btn btn-primary" type="submit" id="ask-submit">Ask Recall</button>
+        </div>
+      </div>
+      <p class="hint">Sensitive questions — refunds, age checks, delivery access, safety — are routed to the Auditor automatically.</p>
+    </form>
+    <div id="ask-result" class="result-area" aria-live="polite"></div>
+  </section>
+
+  <!-- ===================== DECISION & EXPLAIN ===================== -->
+  <section class="panel" id="panel-decision" role="tabpanel" aria-labelledby="tab-btn-decision">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Auditor agent · store rules + evidence + trace</p>
+        <h1>Decision &amp; Explain</h1>
+        <p class="lede">Pick a scenario or type a sensitive question. The Auditor checks Postgres store rules first, then Meko evidence — and leaves a trace anyone can explain in two minutes.</p>
+      </div>
+    </div>
+    <div class="scenario-grid" id="decision-scenarios"></div>
+    <form class="card ask-form" id="decide-form">
+      <div class="form-row">
+        <div class="field grow">
+          <label for="decide-question">Sensitive question for the Auditor</label>
+          <input id="decide-question" name="question" type="text" autocomplete="off" required maxlength="2000"
+                 placeholder="e.g. A customer wants a refund for an opened cake box. Can I approve it?">
+        </div>
+        <div class="field">
+          <label for="decide-employee">Asked by</label>
+          <select id="decide-employee"></select>
+        </div>
+        <div class="field field-btn">
+          <button class="btn btn-primary" type="submit">Run Auditor</button>
+        </div>
+      </div>
+    </form>
+    <div id="decision-result" class="result-area" aria-live="polite"></div>
+  </section>
+
+  <!-- ===================== GAP RADAR ===================== -->
+  <section class="panel" id="panel-gaps" role="tabpanel" aria-labelledby="tab-btn-gaps">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Gapkeeper · Meko self-learning loop</p>
+        <h1>Gap Radar</h1>
+        <p class="lede">What Mirae Café does not know yet. Low-confidence questions become gaps; the manager adds one line, the probe is re-run, and the band jumps.</p>
+      </div>
+      <button class="btn btn-secondary" id="gaps-rescan" type="button">Re-scan gaps</button>
+    </div>
+    <div class="stat-row" id="gaps-stats"></div>
+    <p class="hint" id="gaps-mode"></p>
+    <div class="gap-grid" id="gaps-list">
+      <div class="card"><div class="empty">Probing the store's knowledge…</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== AUDIT & LEARNINGS ===================== -->
+  <section class="panel" id="panel-audit" role="tabpanel" aria-labelledby="tab-btn-audit">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Audit &amp; Learnings · everything the store remembers</p>
+        <h1>Audit &amp; Learnings</h1>
+        <p class="lede">Promoted Learnings, private memories, and every decision, handoff and gap answer — with who did it and when.</p>
+      </div>
+    </div>
+    <div class="stat-row" id="audit-stats"></div>
+    <div class="two-col" id="audit-memories">
+      <div class="card">
+        <div class="card-head-row">
+          <h3>Promoted Learnings</h3>
+          <span class="tag tag-sage" id="learnings-count">—</span>
+        </div>
+        <p class="hint">Shared knowledge — every shift's agent can use these.</p>
+        <div id="learnings-list" class="stack"></div>
+      </div>
+      <div class="card">
+        <div class="card-head-row">
+          <h3>Private memories</h3>
+          <span class="tag" id="private-count">—</span>
+        </div>
+        <p class="hint">Candidates from debriefs and personal notes — not shared until the manager promotes them.</p>
+        <div id="private-memories-list" class="stack"></div>
+      </div>
+    </div>
+    <div class="card audit-log-card">
+      <div class="card-head-row">
+        <h3>Audit log</h3>
+        <div class="chip-row" id="audit-role-filters" role="group" aria-label="Filter audit log by role"></div>
+      </div>
+      <div id="audit-events" class="timeline"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>Shiftbook · ContextCon: Remember Everything · Challenge 7 — Show Your Work</span>
+    <span>Mirae Café is fictional · SYNTHETIC DEMO DATA · no real brand, store or person</span>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
